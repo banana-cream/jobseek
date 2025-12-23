@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="shortcut icon" href="assets/picture/favicon.png">
+    <!-- Bootstrap CSS -->
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+    <link href="assets/css/all.min.css" rel="stylesheet">
+    <link href="assets/css/animate.css" rel="stylesheet">
+    <link href="assets/css/style2.css" rel="stylesheet">
+    <link href="assets/css/responsive.css" rel="stylesheet">
+    <title>jobseek</title>
+</head>
+
+<body data-scroll-animation="true">
+    <div id="preloader">
+        <div id="ctn-preloader" class="ctn-preloader">
+            <div class="round_spinner">
+                <div class="spinner"></div>
+                <div class="text">
+                    <img src="assets/picture/favicon.png" alt="Image">
+                    <h4><span>jobseek</span></h4>
+                </div>
+            </div>
+            <h2 class="head">你知道吗？</h2>
+            <p></p>
+        </div>
+    </div>
+
+    <div class="body_wrapper">
+        <div class="login-area" style="padding-top: 20px;">
+            <div class="bg-shapes">
+                <img class="wow fadeIn" src="assets/picture/heart-shape-01.png" alt="Image">
+                <img class="wow fadeInLeft" src="assets/picture/heart-shape-02.png" alt="Image">
+                <img class="wow fadeInLeft" src="assets/picture/heart-shape-03.png" alt="Image">
+                <img class="wow " src="assets/picture/heart-shape-04.png" alt="Image">
+            </div>
+            <div class="login-wrapper" style="justify-content: center; padding-top: 0;">
+                <div class="login-left" style="max-width: 500px;">
+                    <div class="logo" style="margin-bottom: 5px; text-align: left; margin-left: -15px;">
+                        <img src="assets/picture/logo.png" alt="Jobseek Logo" style="height: 160px; transform: scale(1.5); transform-origin: left center;">
+                    </div>
+                    <h2 class="title" style="text-align: left;">登录您的账户</h2>
+                    <div class="sibtitle" style="text-align: left;">欢迎回来！</div>
+
+                    <form id="loginForm" action="javascript:;" style="margin-top: 30px;">
+                        <div class="input-field">
+                            <input type="text" class="form-control" id="username" placeholder="用户名或邮箱" required>
+                        </div>
+                        <div class="input-field pass-field-with-icon">
+                            <input type="password" class="form-control" id="password" placeholder="密码" required>
+                            <i data-toggletarget="#password" class="icon fas fa-eye toggle-password"></i>
+                        </div>
+                        <div class="d-flex justify-content-between input-field">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="flexCheckChecked">
+                                <label class="form-check-label" for="flexCheckChecked">
+                                    记住我
+                                </label>
+                            </div>
+                            <a href="#" class="forget-password">忘记密码?</a>
+                        </div>
+                        <div id="errorMessage" style="display: none; color: #ff4d4f; font-size: 14px; margin-bottom: 10px; text-align: center;"></div>
+                        <div id="successMessage" style="display: none; color: #52c41a; font-size: 14px; margin-bottom: 10px; text-align: center;"></div>
+                        <button type="submit" class="bj_theme_btn w-100 border-0" id="loginBtn">登录</button>
+                    </form>
+                    <div class="new-user">
+                        新用户？<a href="registration.html"> 创建账户</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Optional JavaScript; choose one of the two! -->
+    <script src="assets/js/jquery-3.6.0.min.js"></script>
+
+    <!-- Option 2: Separate Popper and Bootstrap JS -->
+
+    <script src="assets/js/preloader.js"></script>
+    <script src="assets/js/popper.min.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/wow.min.js"></script>
+    <script src="assets/js/custom.js"></script>
+    
+    <script>
+        // 登录表单处理
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const rememberMe = document.getElementById('flexCheckChecked').checked;
+            
+            const errorMsg = document.getElementById('errorMessage');
+            const successMsg = document.getElementById('successMessage');
+            const loginBtn = document.getElementById('loginBtn');
+            
+            // 隐藏之前的消息
+            errorMsg.style.display = 'none';
+            successMsg.style.display = 'none';
+            
+            // 前端验证
+            if (!username || !password) {
+                errorMsg.textContent = '请输入用户名和密码';
+                errorMsg.style.display = 'block';
+                return;
+            }
+            
+            // 禁用按钮，防止重复提交
+            loginBtn.disabled = true;
+            loginBtn.textContent = '登录中...';
+            
+            try {
+                // 发送登录请求到后端（通过Nginx反向代理）
+                const response = await fetch(`${window.location.origin}/api/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        username: username,
+                        password: password
+                    })
+                });
+                
+                const result = await response.json();
+                console.log('登录响应:', result); // 调试用
+                
+                if (result.code === 0) {
+                    // 登录成功
+                    successMsg.textContent = '登录成功！正在跳转...';
+                    successMsg.style.display = 'block';
+                    
+                    // 保存用户信息到localStorage
+                    localStorage.setItem('currentUser', JSON.stringify(result.data.user));
+                    
+                    // 如果勾选了"记住我"，保存用户名
+                    if (rememberMe) {
+                        localStorage.setItem('rememberedUsername', username);
+                    } else {
+                        localStorage.removeItem('rememberedUsername');
+                    }
+                    
+                    // 1秒后跳转到首页
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 1000);
+                } else {
+                    // 登录失败
+                    errorMsg.textContent = result.message || '登录失败，请检查用户名和密码';
+                    errorMsg.style.display = 'block';
+                    loginBtn.disabled = false;
+                    loginBtn.textContent = '登录';
+                }
+                
+            } catch (error) {
+                console.error('登录请求失败:', error);
+                errorMsg.textContent = '网络错误，请检查后端服务是否启动';
+                errorMsg.style.display = 'block';
+                loginBtn.disabled = false;
+                loginBtn.textContent = '登录';
+            }
+        });
+        
+        // 页面加载时，如果有记住的用户名，自动填充
+        window.addEventListener('DOMContentLoaded', function() {
+            const rememberedUsername = localStorage.getItem('rememberedUsername');
+            if (rememberedUsername) {
+                document.getElementById('username').value = rememberedUsername;
+                document.getElementById('flexCheckChecked').checked = true;
+            }
+        });
+    </script>
+
+</body>
+
+</html>

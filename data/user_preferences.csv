@@ -1,0 +1,2 @@
+id,user_id,preferred_positions,preferred_locations,preferred_industries,preferred_company_nature,salary_expectation,experience_level,education_level,job_type,remote_work,email_notifications,sms_notifications,created_at,updated_at,custom_filter_settings
+1,2,,,,,,,,,0,1,0,2025-10-28 13:14:21.415709,2025-10-31 02:22:55.994685,"{""industry"": """", ""nature"": """", ""position"": ""产品"", ""location"": """", ""object"": """", ""ddl"": """"}"

@@ -1,0 +1,22 @@
+{
+  "name": "jobseek-chat",
+  "version": "1.0.0",
+  "description": "Jobseek.chat - 校招职位聚合平台",
+  "main": "local-dev-server.js",
+  "scripts": {
+    "dev": "node local-dev-server.js",
+    "start": "node local-dev-server.js"
+  },
+  "keywords": [
+    "jobseek",
+    "recruitment",
+    "campus"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "http-proxy-middleware": "^2.0.6"
+  }
+}
+
