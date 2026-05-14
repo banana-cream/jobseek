@@ -1,0 +1,5041 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="shortcut icon" href="assets/picture/web.png">
+    <link rel="apple-touch-icon" href="assets/picture/web.png">
+    <!-- Bootstrap CSS -->
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+    <link href="assets/css/all.min.css" rel="stylesheet">
+    <link href="assets/css/style1.css" rel="stylesheet">
+    <link href="assets/css/themify-icons.css" rel="stylesheet">
+    <link href="assets/css/animate.css" rel="stylesheet">
+    <link href="assets/css/jquery-ui.css" rel="stylesheet">
+    <link href="assets/css/nice-select.css" rel="stylesheet">
+    <link href="assets/css/style2.css" rel="stylesheet">
+    <link href="assets/css/responsive.css" rel="stylesheet">
+    <title>Jobseek</title>
+    <style>
+        /* 昼夜模式CSS变量 */
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-tertiary: #f5f5f5;
+            --text-primary: #000000;
+            --text-secondary: #333333;
+            --text-tertiary: #666666;
+            --text-quaternary: #999999;
+            --border-primary: #e8e8e8;
+            --border-secondary: #d1d1d6;
+            --border-tertiary: #f0f0f0;
+            --shadow-light: rgba(0, 0, 0, 0.05);
+            --shadow-medium: rgba(0, 0, 0, 0.1);
+            --shadow-dark: rgba(0, 0, 0, 0.15);
+        }
+        
+        /* 夜间模式 */
+        [data-theme="dark"] {
+            --bg-primary: #1c1c1e;
+            --bg-secondary: #2c2c2e;
+            --bg-tertiary: #3a3a3c;
+            --text-primary: #ffffff;
+            --text-secondary: #e5e5e7;
+            --text-tertiary: #aeaeb2;
+            --text-quaternary: #8e8e93;
+            --border-primary: #38383a;
+            --border-secondary: #48484a;
+            --border-tertiary: #3a3a3c;
+            --shadow-light: rgba(0, 0, 0, 0.3);
+            --shadow-medium: rgba(0, 0, 0, 0.5);
+            --shadow-dark: rgba(0, 0, 0, 0.7);
+        }
+        
+        html, body {
+            height: 100%;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+            background: var(--bg-primary);
+            transition: background 0.3s ease;
+        }
+        
+        .body_wrapper {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: var(--bg-primary);
+            transition: background 0.3s ease;
+        }
+        
+        /* 昼夜模式切换按钮 */
+        .theme-toggle-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--border-secondary);
+            background: var(--bg-primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-right: 12px;
+        }
+        
+        .theme-toggle-btn:hover {
+            background: var(--bg-tertiary);
+            border-color: var(--text-primary);
+            transform: scale(1.05);
+        }
+        
+        .theme-toggle-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .theme-toggle-btn i {
+            font-size: 16px;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+        
+        .theme-toggle-btn:hover i {
+            color: var(--text-primary);
+        }
+        
+        /* 强制移除所有section的默认间距 */
+        section {
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        
+        .bj_shop_area.sec_padding {
+            padding: 0 !important;
+            margin: 0 !important;
+            flex: 1;
+            overflow: hidden;
+            background: var(--bg-primary) !important;
+            transition: background 0.3s ease;
+        }
+        
+        /* 移除header和section之间的所有间距 */
+        header + section,
+        .header_area + .bj_shop_area {
+            margin-top: 0 !important;
+            padding-top: 0 !important;
+        }
+        
+        .bj_shop_area .container {
+            max-width: 100%;
+            padding: 0;
+            margin: 0;
+            height: 100%;
+        }
+        
+        .bj_shop_area .row {
+            margin: 0;
+            height: 100%;
+        }
+        /* 筛选分类展开/折叠样式 */
+        .shop_sidebar_title_small {
+            transition: all 0.3s ease;
+        }
+        .shop_sidebar_title_small:hover {
+            background-color: rgba(0,0,0,0.05);
+            border-radius: 4px;
+            padding: 5px !important;
+        }
+        .shop_sidebar_title_small i[class*="ti-angle"] {
+            font-size: 13px;
+            transition: transform 0.3s ease;
+        }
+        .author_choose_list {
+            transition: all 0.3s ease;
+            overflow: hidden;
+            opacity: 0;
+            max-height: 0;
+        }
+        .author_choose_list[style*="display: block"] {
+            opacity: 1;
+        }
+        /* 分类图标样式 */
+        .shop_sidebar_title_small span i {
+            margin-right: 8px;
+            font-size: 13px;
+            color: #000;
+        }
+        
+        /* 预设筛选列表样式 */
+        .filter-preset-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            padding: 8px 10px;
+            overflow: visible !important; /* 允许溢出，不裁剪自定义表单 */
+        }
+        
+        .filter-preset-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text-tertiary);
+            font-size: 13px;
+            background: transparent;
+            border: 1px solid transparent;
+            white-space: nowrap;
+            min-height: 36px;
+        }
+        
+        .filter-preset-item:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+        }
+        
+        .filter-preset-item.active {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-weight: 500;
+            border: 1px solid var(--text-primary);
+        }
+        
+        .filter-preset-item i {
+            margin-right: 10px;
+            font-size: 16px;
+            color: #8f959e;
+        }
+        
+        .filter-preset-item.active i {
+            color: #000000;
+        }
+        
+        /* iOS风格设置按钮 */
+        .filter-settings-btn {
+            width: 20px;
+            height: 20px;
+            background: transparent;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-left: auto;
+            padding: 0;
+            flex-shrink: 0;
+        }
+        
+        .filter-settings-btn:hover {
+            transform: scale(1.15);
+        }
+        
+        .filter-settings-btn:active {
+            transform: scale(0.9);
+        }
+        
+        .filter-settings-btn i {
+            font-size: 16px;
+            font-weight: 600;
+            color: #8e8e93;
+            transition: all 0.2s ease;
+        }
+        
+        .filter-settings-btn:hover i {
+            color: #007aff;
+        }
+        
+        /* 自定义表单项布局调整 */
+        #customFilterToggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        
+        /* 自定义表单文字样式 */
+        .custom-filter-text {
+            flex: 1;
+            pointer-events: none;
+            position: relative;
+        }
+        
+        #customFilterToggle > button {
+            pointer-events: auto;
+        }
+        
+        /* 侧边栏顶部工具栏 */
+        .sidebar-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-primary);
+            margin: 0;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-collapse-btn {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-secondary);
+            background: var(--bg-primary);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+        
+        .sidebar-collapse-btn:hover {
+            border-color: var(--text-primary);
+            background: var(--bg-tertiary);
+        }
+        
+        .sidebar-collapse-btn i {
+            font-size: 16px;
+            color: var(--text-tertiary);
+        }
+        
+        .sidebar-collapse-btn:hover i {
+            color: var(--text-primary);
+        }
+        
+        .sidebar-search-box {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        
+        .sidebar-search-box i {
+            position: absolute;
+            left: 12px;
+            font-size: 14px;
+            color: #8f959e;
+        }
+        
+        .sidebar-search-box input {
+            width: 100%;
+            height: 36px;
+            padding: 0 12px 0 36px;
+            border: 1px solid var(--border-secondary);
+            border-radius: 4px;
+            font-size: 14px;
+            outline: none;
+            background: var(--bg-primary);
+            color: var(--text-secondary);
+            transition: all 0.2s;
+        }
+        
+        .sidebar-search-box input:focus {
+            border-color: var(--text-primary);
+            box-shadow: 0 0 0 2px var(--shadow-light);
+        }
+        
+        .sidebar-search-box input::placeholder {
+            color: var(--text-quaternary);
+        }
+        
+        /* 全局搜索高亮样式 */
+        .search-highlight {
+            background-color: #fff566;
+            font-weight: 500;
+            padding: 2px 0;
+            border-radius: 2px;
+        }
+        
+        /* 侧边栏折叠状态 - 只隐藏侧边栏 */
+        .col-lg-3.collapsed {
+            display: none !important;
+        }
+        
+        .col-lg-9.expanded {
+            width: 100% !important;
+            flex: 0 0 100% !important;
+            max-width: 100% !important;
+            transition: all 0.3s ease;
+        }
+        
+        /* 表格中的展开侧边栏按钮样式 */
+        .expand-sidebar-btn {
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-secondary);
+            background: var(--bg-primary);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            padding: 0;
+            vertical-align: middle;
+        }
+        
+        .expand-sidebar-btn:hover {
+            border-color: var(--text-primary);
+            background: var(--bg-tertiary);
+        }
+        
+        .expand-sidebar-btn i {
+            font-size: 14px;
+            color: var(--text-tertiary);
+        }
+        
+        .expand-sidebar-btn:hover i {
+            color: var(--text-primary);
+        }
+        /* 调整筛选栏宽度为原来的3/5 */
+        .col-lg-3 {
+            flex: 0 0 15% !important;
+            max-width: 15% !important;
+            height: 100%;
+            padding: 0 !important;
+            border-right: 1px solid var(--border-primary);
+            background: var(--bg-primary);
+            transition: all 0.3s ease;
+        }
+        .col-lg-9 {
+            flex: 0 0 85% !important;
+            max-width: 85% !important;
+            height: 100%;
+            padding: 0 !important;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-primary);
+            transition: all 0.3s ease;
+        }
+        
+        /* 确保容器允许溢出 */
+        .widget.author_widget {
+            overflow: visible !important;
+            margin: 0;
+            padding: 0;
+        }
+        /* 导航栏层级控制：确保不会覆盖表头 */
+        .header_area {
+            z-index: 1000 !important;
+            background: var(--bg-primary);
+            box-shadow: 0 1px 3px var(--shadow-medium);
+            flex-shrink: 0;
+            position: relative !important; /* 取消浮动定位 */
+            margin: 0 !important;
+            padding: 0 !important;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar {
+            padding: 8px 0;
+            min-height: 60px;
+            margin: 0 !important;
+        }
+        
+        .navbar .container {
+            margin: 0 auto !important;
+            padding-left: 15px !important;
+            padding-right: 15px !important;
+        }
+        
+        /* Logo/品牌文字颜色 - 适配昼夜模式 */
+        .navbar-brand {
+            color: var(--text-primary) !important;
+            transition: color 0.3s ease;
+        }
+        
+        .navbar-brand:hover {
+            color: var(--text-secondary) !important;
+        }
+        
+        /* 禁用导航栏的fixed效果，避免滚动时弹出 */
+        .fixed-header {
+            position: relative !important; /* 改为相对定位，不浮动 */
+            z-index: 1000 !important;
+        }
+        
+        /* 筛选区域固定高度，独立滚动 */
+        .shop_sidebar {
+            height: 100%;
+            overflow-y: auto;
+            overflow-x: visible; /* 允许横向溢出，不裁剪自定义表单 */
+            background: var(--bg-primary);
+            padding: 0;
+            transition: background 0.3s ease;
+        }
+        
+        .shop_sidebar .widget {
+            margin-bottom: 0;
+        }
+        /* 表格样式 */
+        .job-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid #e5e5e5;
+            table-layout: fixed; /* 固定表格布局，列宽不会自动调整 */
+        }
+        .job-table th {
+            background: #f8f9fa;
+            color: #333;
+            font-weight: 600;
+            padding: 12px 8px;
+            text-align: center;
+            border: 1px solid #e5e5e5;
+            white-space: nowrap;
+        }
+        /* 表格容器样式调整：支持横向滚动 */
+        .job-table-container {
+            background: white;
+            border-radius: 8px;
+            padding: 0;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            overflow-x: auto; /* 添加横向滚动 */
+        }
+        
+        /* 所有表头都需要固定在顶部 */
+        .job-table th {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #f8f9fa; /* 必须有背景色 */
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* 添加阴影增强效果 */
+        }
+        .job-table td {
+            padding: 12px 8px;
+            text-align: center;
+            border: 1px solid #e5e5e5;
+            color: #666;
+        }
+        /* 前三列冻结已取消 */
+        .job-table tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+        .job-table .operation-btn {
+            padding: 4px 8px;
+            margin: 0 2px;
+            border: 1px solid #d9d9d9;
+            background: white;
+            color: #666;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .job-table .operation-btn:hover {
+            border-color: #1890ff;
+            color: #1890ff;
+        }
+        /* 收藏心形按钮 */
+        .wish-btn {
+            width: 34px;
+            height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none; /* 去掉方形边框 */
+            background: transparent; /* 去掉背景色 */
+            border-radius: 0;
+            cursor: pointer;
+        }
+        .wish-btn i {
+            font-size: 16px;
+            color: #666;
+            transition: color .2s ease;
+        }
+        .wish-btn:hover i { color: #1890ff; }
+        .wish-btn.active i {
+            color: #ff4d4f; /* 红色实心 */
+        }
+        /* 列宽度调整功能 - Excel风格 */
+        .resizable-col {
+            position: relative;
+            user-select: none;
+        }
+        .resizable-col::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -2px;
+            width: 5px;
+            height: 100%;
+            cursor: col-resize;
+            background: transparent;
+            z-index: 150;
+        }
+        .resizable-col:hover::after {
+            background: rgba(24, 144, 255, 0.4);
+        }
+        body.resizing {
+            cursor: col-resize !important;
+            user-select: none;
+        }
+        body.resizing * {
+            cursor: col-resize !important;
+        }
+        
+        /* Excel风格列筛选 */
+        .filterable-col {
+            position: relative;
+        }
+        
+        .th-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            gap: 5px;
+        }
+        
+        .filter-icon {
+            cursor: pointer;
+            font-size: 12px;
+            color: #999;
+            padding: 2px 4px;
+            border-radius: 3px;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+        
+        .filter-icon:hover {
+            background-color: rgba(0,0,0,0.1);
+            color: #333;
+        }
+        
+        .filter-icon.active {
+            color: #1890ff;
+            background-color: rgba(24, 144, 255, 0.1);
+        }
+        
+        /* 筛选下拉框 */
+        .column-filter-dropdown {
+            position: fixed;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            z-index: 99999;
+            min-width: 220px;
+            max-width: 320px;
+            display: none;
+        }
+        
+        /* 使表头单元格支持相对定位 */
+        .filterable-col {
+            position: relative;
+        }
+        
+        .filter-header {
+            padding: 12px 15px;
+            border-bottom: 1px solid #f0f0f0;
+            background: #fafafa;
+            border-radius: 8px 8px 0 0;
+            font-weight: 600;
+            font-size: 13px;
+            color: #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .filter-close {
+            cursor: pointer;
+            color: #999;
+            font-size: 16px;
+            line-height: 1;
+            padding: 0 4px;
+        }
+        
+        .filter-close:hover {
+            color: #333;
+        }
+        
+        .filter-search {
+            padding: 10px 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .filter-search input {
+            width: 100%;
+            padding: 6px 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 13px;
+            outline: none;
+        }
+        
+        .filter-search input:focus {
+            border-color: #1890ff;
+        }
+        
+        .filter-options {
+            max-height: 280px;
+            overflow-y: auto;
+            padding: 5px 0;
+        }
+        
+        .filter-option {
+            display: flex;
+            align-items: center;
+            padding: 8px 15px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background-color 0.2s;
+        }
+        
+        .filter-option:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .filter-option input[type="checkbox"],
+        .filter-option input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+            width: 16px;
+            height: 16px;
+        }
+        
+        .filter-option input[type="radio"] {
+            accent-color: #1890ff;
+        }
+        
+        .filter-option label {
+            cursor: pointer;
+            flex: 1;
+            user-select: none;
+        }
+        
+        .filter-actions {
+            padding: 10px 15px;
+            border-top: 1px solid #f0f0f0;
+            display: flex;
+            gap: 8px;
+            background: #fafafa;
+            border-radius: 0 0 8px 8px;
+        }
+        
+        .filter-actions button {
+            flex: 1;
+            padding: 6px 12px;
+            border: 1px solid #ddd;
+            background: white;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+        
+        .filter-actions .apply-btn {
+            background: #1890ff;
+            color: white;
+            border-color: #1890ff;
+        }
+        
+        .filter-actions .apply-btn:hover {
+            background: #0074d9;
+        }
+        
+        .filter-actions .clear-btn:hover {
+            border-color: #999;
+            background: #f5f5f5;
+        }
+        
+        /* 滚动条样式 */
+        .filter-options::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .filter-options::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+        
+        .filter-options::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 3px;
+        }
+        
+        .filter-options::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+        /* 分页样式 */
+        .pagination-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: white;
+            border-radius: 8px;
+            margin-top: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            font-size: 14px;
+            color: #666;
+        }
+        .pagination-left, .pagination-center, .pagination-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .pagination-info select {
+            padding: 5px 10px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            background: white;
+            font-size: 14px;
+        }
+        .pagination-info button {
+            padding: 5px 10px;
+            border: 1px solid #d9d9d9;
+            background: white;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        .pagination-info button:hover:not(:disabled) {
+            border-color: #1890ff;
+            color: #1890ff;
+        }
+        .pagination-info button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        /* 字体大小层级调整 */
+        /* 导航菜单 - 适配昼夜模式 */
+        .navbar-nav .nav-link {
+            font-size: 16px !important;
+            font-weight: 500;
+            color: var(--text-tertiary) !important;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: var(--text-secondary) !important;
+        }
+        
+        /* 激活状态 - 当前页面（深色） */
+        .navbar-nav .nav-item.active .nav-link {
+            color: var(--text-primary) !important;
+            font-weight: 600;
+        }
+        
+        /* 禁用的导航链接 */
+        .navbar-nav .nav-link.disabled {
+            color: var(--text-quaternary) !important;
+            cursor: not-allowed !important;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+        /* 筛选区域标题 */
+        .shop_sidebar_title {
+            font-size: 15px !important;
+        }
+        .shop_sidebar_title img {
+            width: 13px !important;
+            height: 13px !important;
+            margin-right: 4px;
+        }
+        .shop_sidebar_title_small {
+            font-size: 13px !important;
+        }
+        /* 筛选选项 */
+        .form-check-label {
+            font-size: 13px;
+        }
+        /* 搜索框 */
+        .search-field {
+            font-size: 16px !important;
+        }
+        /* 表格内容 */
+        .job-table {
+            font-size: 13px !important;
+        }
+        .job-table th {
+            font-size: 14px !important;
+            font-weight: 600;
+        }
+        /* 分页信息 */
+        .pagination-info {
+            font-size: 14px !important;
+        }
+        /* 筛选区域自定义输入框 */
+        .author_choose_list input[type="text"] {
+            font-size: 13px !important;
+        }
+        /* 购物车数量 */
+        .total-cart-count {
+            font-size: 12px;
+        }
+        /* Footer字体 */
+        .f_widget_title {
+            font-size: 16px !important;
+        }
+        .footer_bottom p {
+            font-size: 14px;
+        }
+        /* AI智搜按钮（与站点风格一致的轻量科技感） */
+        .ai-search-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border: 1px solid #d9d9d9;
+            background: #f5f5f5;
+            border-radius: 8px;
+            line-height: 1;
+            transition: all .2s ease;
+        }
+        .ai-search-btn i {
+            color: #1e90ff;
+            font-size: 16px;
+        }
+        .ai-search-text {
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: .4px;
+            background-image: linear-gradient(90deg,#1e90ff 0%,#6f42c1 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .ai-search-btn:hover {
+            background: #f7f9ff;
+            border-color: #1890ff;
+        }
+        
+        /* 简洁登录按钮样式 - 使用CSS变量适配昼夜模式 */
+        #loginBtn {
+            background: var(--text-primary) !important;
+            color: var(--bg-primary) !important;
+            border: 2px solid var(--text-primary) !important;
+        }
+        
+        #loginBtn:hover {
+            background: var(--text-secondary) !important;
+            border-color: var(--text-secondary) !important;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px var(--shadow-medium);
+        }
+        
+        #userMenuBtn {
+            background: var(--bg-primary) !important;
+            color: var(--text-primary) !important;
+            border: 2px solid var(--text-primary) !important;
+        }
+        
+        #userMenuBtn:hover {
+            background: var(--bg-tertiary) !important;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px var(--shadow-medium);
+        }
+        
+        #userDropdown {
+            background: var(--bg-primary) !important;
+            border: 1px solid var(--border-secondary) !important;
+        }
+        
+        #userDropdown a {
+            color: var(--text-secondary) !important;
+            border-bottom: 1px solid var(--border-tertiary) !important;
+        }
+        
+        #userDropdown a:hover {
+            background: var(--bg-tertiary) !important;
+        }
+        
+        /* 自定义表单样式 - 侧边栏右侧小表单 */
+        #customFilterToggle {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        
+        /* 小表单容器 */
+        .custom-filter-form-container {
+            display: none;
+            position: fixed;
+            width: 280px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+            z-index: 100000;
+            padding: 16px;
+        }
+        
+        .custom-filter-form-container.show {
+            display: block;
+        }
+        
+        /* 表单标题 */
+        .custom-filter-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: move;
+            user-select: none;
+        }
+        
+        .custom-filter-header .header-spacer {
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+        }
+        
+        .custom-filter-header h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #000;
+            margin: 0;
+            flex: 1;
+            text-align: center;
+        }
+        
+        /* iOS 风格关闭按钮 */
+        .ios-close-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #f2f2f7;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            padding: 0;
+            flex-shrink: 0;
+            color: #8e8e93;
+        }
+        
+        .ios-close-btn:hover {
+            background: #e5e5ea;
+            color: #000;
+            transform: scale(1.05);
+        }
+        
+        .ios-close-btn:active {
+            transform: scale(0.95);
+            background: #d1d1d6;
+        }
+        
+        .ios-close-btn svg {
+            display: block;
+        }
+        
+        /* 表单内容 */
+        .custom-filter-form {
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+        
+        .filter-fields-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        /* 输入组 */
+        .filter-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        .filter-input-group label {
+            font-size: 12px;
+            font-weight: 500;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .filter-input-group label i {
+            font-size: 12px;
+            color: #8f959e; /* 与预设筛选图标一致 */
+        }
+        
+        .filter-input-group input {
+            width: 100%;
+            padding: 6px 10px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            font-size: 13px;
+            background: #fafafa;
+            transition: all 0.2s ease;
+        }
+        
+        .filter-input-group select {
+            width: 100%;
+            padding: 6px 10px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            font-size: 13px;
+            background: #fafafa;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        
+        .filter-input-group input:focus,
+        .filter-input-group select:focus {
+            outline: none;
+            border-color: #1890ff;
+            background: white;
+            box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.1);
+        }
+        
+        .filter-input-group select:hover {
+            border-color: #40a9ff;
+            background: white;
+        }
+        
+        .filter-input-group input::placeholder {
+            color: #999;
+        }
+        
+        /* 按钮组 */
+        .filter-actions {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #f0f0f0;
+            display: flex !important; /* 始终显示 */
+            gap: 8px;
+            opacity: 1 !important;
+            visibility: visible !important;
+            pointer-events: auto !important;
+        }
+        
+        .filter-actions button {
+            flex: 1;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            opacity: 1 !important;
+            visibility: visible !important;
+            pointer-events: auto !important;
+        }
+        
+        .btn-apply {
+            background: #2c3e50 !important;
+            color: white !important;
+            opacity: 1 !important; /* 始终可见 */
+            visibility: visible !important;
+            display: flex !important;
+            pointer-events: auto !important;
+        }
+        
+        .btn-apply:hover {
+            background: #1a252f !important;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(44, 62, 80, 0.3);
+        }
+        
+        .btn-apply:active {
+            transform: scale(0.98);
+        }
+        
+        .btn-clear {
+            background: #f5f5f5 !important;
+            color: #666 !important;
+            opacity: 1 !important; /* 始终可见 */
+            visibility: visible !important;
+            display: flex !important;
+            pointer-events: auto !important;
+        }
+        
+        .btn-clear:hover {
+            background: #e5e5e5 !important;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-clear:active {
+            transform: scale(0.98);
+        }
+        
+        /* 滚动条 */
+        .custom-filter-form::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        .custom-filter-form::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .custom-filter-form::-webkit-scrollbar-thumb {
+            background: #ddd;
+            border-radius: 2px;
+        }
+        
+        .custom-filter-form::-webkit-scrollbar-thumb:hover {
+            background: #ccc;
+        }
+        
+        /* 小猫图标样式 */
+        .lucky-cat {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin-left: 70px;
+            position: relative;
+            transition: transform 0.2s ease;
+            user-select: none;
+            z-index: 1000;
+        }
+        .lucky-cat img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            transition: transform 0.2s ease;
+        }
+        .lucky-cat:hover img {
+            transform: scale(1.15);
+        }
+        .lucky-cat:active img {
+            transform: scale(0.95);
+        }
+        /* 小猫点击动画 */
+        .lucky-cat.animate img {
+            animation: catPulse 0.4s ease-out;
+        }
+        @keyframes catPulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        /* offer+1动画效果 */
+        .offer-popup {
+            position: absolute;
+            top: 50%;
+            left: 100%;
+            transform: translateY(-50%);
+            background: white;
+            color: #333;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            white-space: nowrap;
+            animation: offerFloat 1.5s ease-out forwards;
+            pointer-events: none;
+            z-index: 10000;
+            margin-left: -10px;
+        }
+        @keyframes offerFloat {
+            0% {
+                opacity: 1;
+                transform: translateY(-50%) translateX(0) scale(0.8);
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(-50%) translateX(20px) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-50%) translateX(40px) scale(1.1);
+            }
+        }
+        
+        /* ==================== 移动端响应式设计（iOS风格） ==================== */
+        
+        @media (max-width: 768px) {
+            /* 全局字体优化 */
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+            }
+            
+            /* 隐藏桌面版侧边栏 */
+            .col-lg-3#sidebarCol {
+                display: none !important;
+            }
+            
+            /* 表格区域全宽 */
+            .col-lg-9#mainContentCol {
+                width: 100% !important;
+                max-width: 100% !important;
+                flex: 0 0 100% !important;
+                padding: 0 !important;
+            }
+            
+            /* 导航栏移动端优化 */
+            .header_area {
+                position: sticky;
+                top: 0;
+                z-index: 1000;
+                background: var(--bg-primary);
+                box-shadow: 0 1px 3px var(--shadow-medium);
+            }
+            
+            .navbar-brand {
+                font-size: 20px !important;
+            }
+            
+            .navbar-brand img {
+                height: 40px !important;
+                transform: scale(1.5) !important;
+            }
+            
+            .lucky-cat img {
+                width: 50px !important;
+                height: 50px !important;
+            }
+            
+            /* 导航菜单移动端 */
+            .navbar-nav {
+                background: var(--bg-primary);
+                padding: 10px 0;
+            }
+            
+            .navbar-nav .nav-link {
+                padding: 12px 16px !important;
+                font-size: 16px !important;
+                color: var(--text-primary) !important;
+            }
+            
+            /* 用户菜单优化 */
+            #loginBtn, #userMenuBtn {
+                font-size: 14px !important;
+                padding: 8px 16px !important;
+            }
+            
+            /* 移动端顶部筛选栏 */
+            .mobile-filter-bar {
+                display: flex;
+                justify-content: space-around;
+                align-items: center;
+                padding: 12px 16px;
+                background: #fff;
+                border-bottom: 1px solid #e5e5e5;
+                position: sticky;
+                top: 60px;
+                z-index: 999;
+                gap: 8px;
+            }
+            
+            .mobile-filter-btn {
+                flex: 1;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 6px;
+                padding: 10px 12px;
+                background: #f5f5f5;
+                border: none;
+                border-radius: 8px;
+                font-size: 14px;
+                font-weight: 500;
+                color: #333;
+                cursor: pointer;
+                transition: all 0.2s;
+            }
+            
+            .mobile-filter-btn:active {
+                background: #e5e5e5;
+                transform: scale(0.98);
+            }
+            
+            .mobile-filter-btn i {
+                font-size: 16px;
+            }
+            
+            /* 隐藏桌面版表格 */
+            .excel-table-container {
+                display: none !important;
+            }
+            
+            /* 移动端卡片列表 */
+            .mobile-job-list {
+                padding: 0;
+                background: #f5f5f5;
+            }
+            
+            .mobile-job-card {
+                background: #fff;
+                margin: 8px 12px;
+                padding: 16px;
+                border-radius: 12px;
+                box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+                position: relative;
+            }
+            
+            .job-card-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                margin-bottom: 12px;
+            }
+            
+            .job-card-company {
+                font-size: 18px;
+                font-weight: 600;
+                color: #000;
+                margin-bottom: 4px;
+            }
+            
+            .job-card-date {
+                font-size: 12px;
+                color: #999;
+            }
+            
+            .job-card-favorite {
+                width: 44px;
+                height: 44px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: -8px -8px 0 0;
+            }
+            
+            .job-card-favorite i {
+                font-size: 20px;
+                color: #999;
+            }
+            
+            .job-card-favorite.active i {
+                color: #ff3b30;
+            }
+            
+            .job-card-body {
+                margin-bottom: 12px;
+            }
+            
+            .job-card-row {
+                display: flex;
+                align-items: center;
+                margin-bottom: 8px;
+                font-size: 14px;
+            }
+            
+            .job-card-label {
+                color: #666;
+                width: 70px;
+                flex-shrink: 0;
+            }
+            
+            .job-card-value {
+                color: #000;
+                flex: 1;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+            
+            .job-card-footer {
+                display: flex;
+                gap: 8px;
+                padding-top: 12px;
+                border-top: 1px solid #f0f0f0;
+            }
+            
+            .job-card-btn {
+                flex: 1;
+                padding: 10px;
+                border: 1px solid #000;
+                background: #fff;
+                color: #000;
+                border-radius: 8px;
+                font-size: 14px;
+                font-weight: 500;
+                text-align: center;
+                text-decoration: none;
+                transition: all 0.2s;
+            }
+            
+            .job-card-btn:active {
+                background: #000;
+                color: #fff;
+            }
+            
+            .job-card-btn.primary {
+                background: #000;
+                color: #fff;
+            }
+            
+            .job-card-btn.primary:active {
+                background: #333;
+            }
+            
+            /* 移动端底部筛选抽屉 */
+            .mobile-filter-drawer {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: #fff;
+                border-radius: 16px 16px 0 0;
+                box-shadow: 0 -2px 20px rgba(0,0,0,0.15);
+                transform: translateY(100%);
+                transition: transform 0.3s ease;
+                z-index: 10000;
+                max-height: 80vh;
+                overflow-y: auto;
+            }
+            
+            .mobile-filter-drawer.show {
+                transform: translateY(0);
+            }
+            
+            .filter-drawer-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 16px 20px;
+                border-bottom: 1px solid #e5e5e5;
+                position: sticky;
+                top: 0;
+                background: #fff;
+                z-index: 1;
+            }
+            
+            .filter-drawer-title {
+                font-size: 18px;
+                font-weight: 600;
+                color: #000;
+            }
+            
+            .filter-drawer-close {
+                width: 32px;
+                height: 32px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: #f5f5f5;
+                border: none;
+                border-radius: 50%;
+                font-size: 20px;
+                color: #666;
+                cursor: pointer;
+            }
+            
+            .filter-drawer-body {
+                padding: 16px 20px;
+            }
+            
+            .filter-drawer-section {
+                margin-bottom: 24px;
+            }
+            
+            .filter-drawer-label {
+                font-size: 14px;
+                font-weight: 600;
+                color: #000;
+                margin-bottom: 12px;
+            }
+            
+            .filter-drawer-options {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            
+            .filter-option-btn {
+                padding: 8px 16px;
+                background: #f5f5f5;
+                border: 1px solid transparent;
+                border-radius: 20px;
+                font-size: 14px;
+                color: #333;
+                cursor: pointer;
+                transition: all 0.2s;
+            }
+            
+            .filter-option-btn.active {
+                background: #000;
+                color: #fff;
+                border-color: #000;
+            }
+            
+            .filter-drawer-footer {
+                padding: 16px 20px;
+                border-top: 1px solid #e5e5e5;
+                display: flex;
+                gap: 12px;
+                position: sticky;
+                bottom: 0;
+                background: #fff;
+            }
+            
+            .filter-drawer-btn {
+                flex: 1;
+                padding: 14px;
+                border: none;
+                border-radius: 10px;
+                font-size: 16px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.2s;
+            }
+            
+            .filter-drawer-btn.reset {
+                background: #f5f5f5;
+                color: #000;
+            }
+            
+            .filter-drawer-btn.apply {
+                background: #000;
+                color: #fff;
+            }
+            
+            /* 遮罩层 */
+            .mobile-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0,0,0,0.4);
+                z-index: 9999;
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s;
+            }
+            
+            .mobile-overlay.show {
+                opacity: 1;
+                visibility: visible;
+            }
+            
+        /* Footer优化 - 保持显示但缩小 */
+        .bj_footer_area_two {
+            padding: 8px 0 !important;
+            margin: 0 !important;
+            flex-shrink: 0;
+        }
+        
+        .footer_bottom {
+            padding: 4px 0 !important;
+        }
+        
+        .footer_bottom p {
+            font-size: 11px;
+            margin: 0 !important;
+            color: #999;
+        }
+            
+            /* 隐藏桌面版专属功能 */
+            .expand-sidebar-btn,
+            .sidebar-collapse-btn {
+                display: none !important;
+            }
+            
+            /* 分页控制优化 */
+            .pagination-controls {
+                flex-direction: column;
+                gap: 8px;
+                padding: 12px;
+            }
+            
+            .page-navigation {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .page-navigation button {
+                padding: 8px 12px;
+                font-size: 12px;
+            }
+            
+            .page-navigation input {
+                width: 50px;
+            }
+        }
+        
+        /* 平板设备 (768px - 1024px) */
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .col-lg-3 {
+                flex: 0 0 25% !important;
+                max-width: 25% !important;
+            }
+            
+            .col-lg-9 {
+                flex: 0 0 75% !important;
+                max-width: 75% !important;
+            }
+        }
+        
+    </style>
+</head>
+
+<body data-scroll-animation="true">
+    <div id="preloader">
+        <div id="ctn-preloader" class="ctn-preloader">
+            <div class="round_spinner">
+                <div class="spinner"></div>
+                <div class="text">
+                    <img src="assets/picture/cat.png" alt="Jobseek" style="width: 100%; height: auto; max-width: 80px;">
+                    <h4><span>Jobseek</span></h4>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="body_wrapper">
+        <div class="toast-container position-fixed p-3">
+            <div id="cartToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="toast-header">
+                    <strong class="me-auto">Cart Update</strong>
+                    <small>just now</small>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+                <div class="toast-body">
+                    Item added to the cart!
+                </div>
+            </div>
+        </div>
+        <!-- Modal -->
+        <div class="modal fade product-quickview-modal" id="productQuickView" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog  modal-dialog-centered">
+                <div class="modal-content">
+                    <button type="button" class="close-btn" data-bs-dismiss="modal" aria-label="Close"><i class="icon_close"></i></button>
+                    <div class="bj_book_single">
+                        <div class="bj_book_img flip">
+                            <div class="front"><img class="img-fluid" src="assets/picture/book-single1.jpg" alt="">
+                            </div>
+                            <div class="back"><img class="img-fluid" src="assets/picture/book-single.jpg" alt=""></div>
+                            <div class="pr_ribbon">
+                                <span class="product-badge">New</span>
+                            </div>
+                        </div>
+                        <div class="bj_book_details">
+                            <h2>A Storytelling Workbook</h2>
+                            <ul class="list-unstyled book_meta">
+                                <li>By:<a href="author-single.html">Phillip Siphron</a></li>
+                                <li>Category:<a href="shop-sidebar.html">Drama</a></li>
+                                <li>Tag:<a href="shop-sidebar.html">Best Sellers</a></li>
+                            </ul>
+                            <div class="ratting review">
+                                <div class="star-rating">
+                                    <span>4.9</span>
+                                </div>
+                                <a href="#product_review" class="woocommerce-review-link">
+                                    <span class="count"> 50 </span>Reviews
+                                </a>
+                            </div>
+                            <div class="price">$10</div>
+                            <p>Dicta sunt explicabo. Nemo enim ipsam voluptatem voluptas sit odit aut fugit, sed
+                                quia consequuntur.</p>
+                            <ul class="product_meta list-unstyled">
+                                <li><span>Publisher:</span>Avery</li>
+                                <li><span>Publication date:</span>July 20, 2024</li>
+                                <li><span>Print length:</span>320 pages</li>
+                                <li><span>ISBN:</span>3288365629</li>
+                                <li><span>Language:</span>English</li>
+                            </ul>
+
+                            <div class="product_sidbar">
+                                <div class="product-qty">
+                                    Qty:
+                                    <div class="cart_quantity">
+                                        <button class="quantity_btn minus"><i class="icon_minus-06"></i></button>
+                                        <input type="number" min="1" max="99" step="1" value="1">
+                                        <button class="quantity_btn plus"><i class="icon_plus"></i></button>
+                                    </div>
+                                </div>
+
+                                <div class="single_product_price_variation mb-3">
+                                    <label class="variation_single">
+                                        <input class="variation_single_input" name="variation_single" type="radio" checked>
+                                        <span class="price-details">
+                                            <span class="price-type">Handcover</span>
+                                            <span class="price-cost">$10</span>
+                                        </span>
+                                    </label>
+                                    <label class="variation_single">
+                                        <input class="variation_single_input" name="variation_single" type="radio">
+                                        <span class="price-details">
+                                            <span class="price-type">eBook</span>
+                                            <span class="price-cost">$20</span>
+                                        </span>
+                                    </label>
+                                    <label class="variation_single">
+                                        <input class="variation_single_input" name="variation_single" type="radio">
+                                        <span class="price-details">
+                                            <span class="price-type">Print</span>
+                                            <span class="price-cost">$30</span>
+                                        </span>
+                                    </label>
+
+                                </div>
+                                <div class="d-flex flex-column gap-2">
+                                    <a href="checkout.html" class="bj_theme_btn"> Buy Now</a>
+                                    <button class="bj_theme_btn add-to-cart-automated" type="button" data-name="A Storytelling Workbook" data-price="10" data-img="assets/picture/book-single1.jpg" data-mrp="15"> <i class="icon_cart_alt"></i>Add to
+                                        cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <header class="header_area header_relative">
+            <nav class="navbar navbar-expand-lg menu_one" id="header">
+                <div class="container">
+                    <a class="navbar-brand" href="index.html" style="font-size: 28px; font-weight: bold; text-decoration: none; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif; display: flex; align-items: center;">
+                        <img src="assets/picture/logo.png" alt="Jobseek" style="height: 60px; transform: scale(2.3); transform-origin: left center;"><span class="lucky-cat" id="luckyCat" onclick="clickLuckyCat(event)"><img src="assets/picture/cat.png" alt="Lucky Cat"></span>
+                    </a>
+                    <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="menu_toggle">
+                            <span class="hamburger">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </span>
+                            <span class="hamburger-cross">
+                                <span></span>
+                                <span></span>
+                            </span>
+                        </span>
+                    </button>
+                    <div class="collapse navbar-collapse justify-content-between" id="navbarSupportedContent">
+                        <ul class="navbar-nav menu w_menu ms-auto me-auto">
+                                    <li class="nav-item active">
+                                <a class="nav-link" href="index.html">
+                                    招聘动态
+                                </a>
+                                            </li>
+                                            <li class="nav-item">
+                                <a class="nav-link" href="my-account.html">
+                                    我的进度
+                                </a>
+                                            </li>
+                                        </ul>
+                        <!-- 昼夜模式切换按钮 -->
+                        <button class="theme-toggle-btn" onclick="toggleTheme()" title="切换主题">
+                            <i class="fas fa-moon" id="themeIcon"></i>
+                        </button>
+                        <div id="userSection">
+                            <a href="login.html" id="loginBtn" style="display: inline-block; padding: 10px 32px; text-decoration: none; border-radius: 24px; font-size: 15px; font-weight: 500; transition: all 0.3s ease;">登录</a>
+                            <div id="userMenu" style="display: none; position: relative;">
+                                <button id="userMenuBtn" style="display: inline-block; padding: 10px 32px; border-radius: 24px; font-size: 15px; font-weight: 500; transition: all 0.3s ease; cursor: pointer;">
+                                    <span id="usernameDisplay"></span>
+                                </button>
+                                <div id="userDropdown" style="display: none; position: absolute; right: 0; top: 50px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.12); min-width: 140px; z-index: 1000; overflow: hidden;">
+                                    <a href="my-account.html" style="display: block; padding: 12px 20px; text-decoration: none; transition: background 0.2s;">我的进度</a>
+                                    <a href="javascript:;" onclick="logout()" style="display: block; padding: 12px 20px; color: #ff4d4f; text-decoration: none; transition: background 0.2s;">退出登录</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <!-- shop area  -->
+        <section class="bj_shop_area sec_padding" data-bg-color="#f5f5f5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-3" id="sidebarCol">
+                        <div class="shop_sidebar">
+                            <!-- 顶部工具栏 -->
+                            <div class="sidebar-toolbar">
+                                <button class="sidebar-collapse-btn" onclick="toggleSidebarCollapse()" title="隐藏侧边栏">
+                                    <i class="ti-layout-sidebar-left"></i>
+                                        </button>
+                                <div class="sidebar-search-box">
+                                    <i class="ti-search"></i>
+                                    <input type="text" placeholder="全局搜索" id="sidebarSearchInput">
+                                        </div>
+                                    </div>
+
+                            <!-- 预设筛选组合 -->
+                            <div class="widget author_widget" style="margin-top: 8px;">
+                                <div class="filter-preset-list">
+                                    <div class="filter-preset-item active" data-preset="all" onclick="applyPresetFilter('all')">
+                                        <i class="ti-view-grid"></i>
+                                        <span>校招网申汇总</span>
+                                                    </div>
+                                    <div class="filter-preset-item" data-preset="state-owned" onclick="applyPresetFilter('state-owned')">
+                                        <i class="ti-home"></i>
+                                        <span>央国企</span>
+                                                </div>
+                                    <div class="filter-preset-item" data-preset="finance" onclick="applyPresetFilter('finance')">
+                                        <i class="ti-money"></i>
+                                        <span>金融银行类</span>
+                                                </div>
+                                    <div class="filter-preset-item" data-preset="ai" onclick="applyPresetFilter('ai')">
+                                        <i class="ti-bolt"></i>
+                                        <span>人工智能类</span>
+                                                    </div>
+                                    <div class="filter-preset-item" data-preset="foreign" onclick="applyPresetFilter('foreign')">
+                                        <i class="ti-world"></i>
+                                        <span>外企</span>
+                                                </div>
+                                    <div class="filter-preset-item" data-preset="overseas" onclick="applyPresetFilter('overseas')">
+                                        <i class="ti-location-pin"></i>
+                                        <span>海外工作</span>
+                                            </div>
+                                    <div class="filter-preset-item" data-preset="previous" onclick="applyPresetFilter('previous')">
+                                        <i class="ti-user"></i>
+                                        <span>往届可投</span>
+                                        </div>
+                                    <div class="filter-preset-item" data-preset="week" onclick="applyPresetFilter('week')">
+                                        <i class="ti-time"></i>
+                                        <span>一周内截止</span>
+                                    </div>
+                                    <div class="filter-preset-item" data-preset="summer-intern" onclick="applyPresetFilter('summer-intern')">
+                                        <i class="ti-calendar"></i>
+                                        <span>暑期实习</span>
+                                    </div>
+                                    
+                                    <!-- 自定义表单 -->
+                                    <div class="filter-preset-item" id="customFilterToggle" onclick="applyCustomFilterDirect()">
+                                        <span class="custom-filter-text">自定义表单</span>
+                                        <button class="filter-settings-btn" onclick="event.stopPropagation(); openCustomFilterSettings();" title="设置筛选条件">
+                                            <i class="ti-settings"></i>
+                                        </button>
+                                        
+                                        <!-- 小表单 -->
+                                        <div class="custom-filter-form-container" id="customFilterPanel" onclick="event.stopPropagation()">
+                                            <div class="custom-filter-header">
+                                                <div class="header-spacer"></div>
+                                                <h3>自定义表单</h3>
+                                                <button class="ios-close-btn" onclick="event.stopPropagation(); closeCustomFilter();" type="button" aria-label="关闭">
+                                                    <svg viewBox="0 0 24 24" width="20" height="20">
+                                                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" fill="currentColor"/>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                            <div class="custom-filter-form">
+                                                <div class="filter-fields-grid">
+                                                    <div class="filter-input-group">
+                                                        <label><i class="ti-briefcase"></i> 行业</label>
+                                                        <select id="customIndustry">
+                                                            <option value="">不限</option>
+                                                        </select>
+                                                    </div>
+                                                    
+                                                    <div class="filter-input-group">
+                                                        <label><i class="ti-pin"></i> 性质</label>
+                                                        <select id="customNature">
+                                                            <option value="">不限</option>
+                                                        </select>
+                                                    </div>
+                                                    
+                                                    <div class="filter-input-group">
+                                                        <label><i class="ti-bag"></i> 职位</label>
+                                                        <input type="text" id="customPosition" placeholder="如：产品经理">
+                                                    </div>
+                                                    
+                                                    <div class="filter-input-group">
+                                                        <label><i class="ti-location-pin"></i> 地点</label>
+                                                        <input type="text" id="customLocation" placeholder="如：北京">
+                                                    </div>
+                                                    
+                                                    <div class="filter-input-group">
+                                                        <label><i class="ti-user"></i> 面向对象</label>
+                                                        <input type="text" id="customObject" placeholder="如：26届">
+                                                    </div>
+                                                    
+                                                    <div class="filter-input-group">
+                                                        <label><i class="ti-time"></i> 截止时间</label>
+                                                        <select id="customDdl">
+                                                            <option value="">不限</option>
+                                                            <option value="1">明日截止</option>
+                                                            <option value="7">一周内截止</option>
+                                                            <option value="15">15天内截止</option>
+                                                            <option value="30">30天内截止</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="filter-actions">
+                                                    <button class="btn-apply" onclick="event.stopPropagation(); applyCustomFilter(true);" type="button">
+                                                        <i class="ti-check"></i> 确定
+                                                    </button>
+                                                    <button class="btn-clear" onclick="event.stopPropagation(); clearCustomFilter();" type="button">
+                                                        <i class="ti-close"></i> 清除
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                                    </div>
+                                                </div>
+
+                        </div>
+                    </div>
+                    <div class="col-lg-9" id="mainContentCol">
+                        <!-- Excel风格数据表格 -->
+                        <div class="excel-table-container">
+                            <div class="table-wrapper">
+                                <table class="excel-table" id="excelTable">
+                                    <thead>
+                                        <tr>
+                                            <th class="resizable-col" data-col="0" style="text-align: center;">
+                                                <button id="expandSidebarBtn" class="expand-sidebar-btn" onclick="toggleSidebarCollapse()" title="展开侧边栏" style="display: none;">
+                                                    <i class="ti-layout-sidebar-left"></i>
+                                                </button>
+                                                <span id="favoriteHeaderText">收藏</span>
+                                            </th>
+                                            <th class="resizable-col filterable-col" data-col="1">
+                                                <div class="th-content">
+                                                    <span>更新日期</span>
+                                                    <i class="ti-filter filter-icon" onclick="toggleColumnFilter(event, 1)"></i>
+                                                </div>
+                                            </th>
+                                            <th class="resizable-col filterable-col" data-col="2">
+                                                <div class="th-content">
+                                                    <span>公司</span>
+                                                    <i class="ti-filter filter-icon" onclick="toggleColumnFilter(event, 2)"></i>
+                                                </div>
+                                            </th>
+                                            <th class="resizable-col" data-col="3">公告链接</th>
+                                            <th class="resizable-col" data-col="4">投递链接</th>
+                                            <th class="resizable-col filterable-col" data-col="5">
+                                                <div class="th-content">
+                                                    <span>行业</span>
+                                                    <i class="ti-filter filter-icon" onclick="toggleColumnFilter(event, 5)"></i>
+                                                </div>
+                                            </th>
+                                            <th class="resizable-col filterable-col" data-col="6">
+                                                <div class="th-content">
+                                                    <span>性质</span>
+                                                    <i class="ti-filter filter-icon" onclick="toggleColumnFilter(event, 6)"></i>
+                                                </div>
+                                            </th>
+                                            <th class="resizable-col filterable-col" data-col="7">
+                                                <div class="th-content">
+                                                    <span>职位</span>
+                                                    <i class="ti-filter filter-icon" onclick="toggleColumnFilter(event, 7)"></i>
+                                                </div>
+                                            </th>
+                                            <th class="resizable-col filterable-col" data-col="8">
+                                                <div class="th-content">
+                                                    <span>地点</span>
+                                                    <i class="ti-filter filter-icon" onclick="toggleColumnFilter(event, 8)"></i>
+                                                </div>
+                                            </th>
+                                            <th class="resizable-col filterable-col" data-col="9">
+                                                <div class="th-content">
+                                                    <span>面向对象</span>
+                                                    <i class="ti-filter filter-icon" onclick="toggleColumnFilter(event, 9)"></i>
+                                                </div>
+                                            </th>
+                                            <th class="resizable-col filterable-col" data-col="10">
+                                                <div class="th-content">
+                                                    <span>截止时间</span>
+                                                    <i class="ti-filter filter-icon" onclick="toggleColumnFilter(event, 10)"></i>
+                                                </div>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tableBody">
+                                        <!-- 数据将通过JavaScript动态生成 -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <!-- 分页控制区 -->
+                            <div class="pagination-controls">
+                                <div class="page-size-selector">
+                                    <span>每页显示：</span>
+                                    <select id="pageSizeSelect" onchange="changePageSize()">
+                                        <option value="30" selected>30</option>
+                                        <option value="50">50</option>
+                                        <option value="100">100</option>
+                                    </select>
+                                    <span>条</span>
+                                </div>
+                                
+                                <div class="page-info">
+                                    <div>
+                                        <span>共 <strong id="totalRows">0</strong> 条数据</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="page-navigation">
+                                    <button onclick="firstPage()" id="firstBtn">首页</button>
+                                    <button onclick="prevPage()" id="prevBtn">上一页</button>
+                                    <span>第 <input type="number" id="pageInput" value="1" min="1" onkeypress="handlePageJump(event)"> 页 / 共 <strong id="totalPages">100</strong> 页</span>
+                                    <button onclick="nextPage()" id="nextBtn">下一页</button>
+                                    <button onclick="lastPage()" id="lastBtn">末页</button>
+                                    <button onclick="jumpToPage()" class="jump-btn">跳转</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <style>
+            .excel-table-container {
+                background: var(--bg-primary);
+                border: none;
+                border-radius: 0;
+                padding: 0;
+                margin: 0;
+                box-shadow: none;
+                overflow: hidden;
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+                transition: background 0.3s ease;
+            }
+                            
+                            .table-wrapper {
+                                flex: 1;
+                                overflow-x: auto;
+                                overflow-y: auto;
+                                width: 100%;
+                            }
+                            
+                            .excel-table {
+                                border-collapse: collapse;
+                                font-size: 13px;
+                                table-layout: fixed; /* 固定布局，强制使用设置的列宽 */
+                                width: 100%; /* 填满容器 */
+                            }
+                            
+                            .excel-table thead {
+                                background: var(--bg-secondary);
+                                position: sticky;
+                                top: 0;
+                                z-index: 100;
+                                transition: background 0.3s ease;
+                            }
+                            
+            .excel-table th {
+                padding: 8px 6px;
+                text-align: left;
+                font-weight: 600;
+                border-bottom: 1px solid var(--border-primary);
+                border-right: 1px solid var(--border-tertiary);
+                background: var(--bg-secondary);
+                white-space: nowrap;
+                color: var(--text-secondary);
+                transition: all 0.3s ease;
+            }
+            
+            /* 职位和地点列将通过JS动态计算宽度 */
+            
+            .excel-table th:last-child {
+                border-right: none;
+            }
+                            
+            .excel-table td {
+                padding: 6px 6px;
+                text-align: left;
+                border-bottom: 1px solid var(--border-tertiary);
+                border-right: 1px solid var(--border-tertiary);
+                background: var(--bg-primary);
+                color: var(--text-tertiary);
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                transition: all 0.3s ease;
+            }
+            
+            .excel-table td:last-child {
+                border-right: none;
+            }
+            
+            .excel-table tbody tr:last-child td {
+                border-bottom: none;
+            }
+                            
+            .excel-table tbody tr:hover {
+                background-color: var(--bg-tertiary);
+            }
+            
+            .excel-table tbody tr:hover td {
+                background-color: var(--bg-tertiary);
+            }
+                            
+            /* 分页控制样式 - iOS风格 */
+            .pagination-controls {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 10px 16px;
+                background: var(--bg-primary);
+                border-top: 1px solid var(--border-primary);
+                flex-wrap: wrap;
+                gap: 12px;
+                position: relative;
+                z-index: 1;
+                flex-shrink: 0;
+                transition: all 0.3s ease;
+            }
+                            
+            .page-size-selector {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                font-size: 13px;
+                color: var(--text-secondary);
+                transition: color 0.3s ease;
+            }
+                            
+            .page-size-selector select {
+                padding: 4px 8px;
+                border: 1px solid var(--border-secondary);
+                border-radius: 6px;
+                font-size: 13px;
+                background: var(--bg-primary);
+                color: var(--text-secondary);
+                cursor: pointer;
+                outline: none;
+                transition: all 0.2s;
+            }
+            
+            .page-size-selector select:hover {
+                border-color: var(--text-primary);
+            }
+            
+            .page-size-selector select:focus {
+                border-color: var(--text-primary);
+            }
+                            
+            .page-info {
+                font-size: 13px;
+                color: var(--text-secondary);
+                transition: color 0.3s ease;
+            }
+            
+            .page-info strong {
+                font-weight: 600;
+                color: var(--text-primary);
+            }
+                            
+            .page-navigation {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+                            
+            .page-navigation button {
+                padding: 5px 12px;
+                border: 1px solid var(--border-secondary);
+                background: var(--bg-primary);
+                border-radius: 6px;
+                cursor: pointer;
+                font-size: 13px;
+                color: var(--text-secondary);
+                font-weight: 400;
+                transition: all 0.2s;
+                outline: none;
+            }
+                            
+            .page-navigation button:hover:not(:disabled) {
+                background: var(--text-primary);
+                color: var(--bg-primary);
+                border-color: var(--text-primary);
+            }
+            
+            .page-navigation button:active:not(:disabled) {
+                transform: scale(0.96);
+            }
+                            
+            .page-navigation button:disabled {
+                opacity: 0.3;
+                cursor: not-allowed;
+                background: var(--bg-tertiary);
+                color: var(--text-quaternary);
+                border-color: var(--border-tertiary);
+            }
+                            
+            .page-navigation input {
+                width: 50px;
+                padding: 4px 6px;
+                border: 1px solid var(--border-secondary);
+                border-radius: 6px;
+                text-align: center;
+                font-size: 13px;
+                color: var(--text-secondary);
+                background: var(--bg-primary);
+                outline: none;
+                transition: all 0.2s;
+            }
+            
+            .page-navigation input:focus {
+                border-color: var(--text-primary);
+            }
+            
+            .page-navigation span {
+                font-size: 13px;
+                color: var(--text-secondary);
+                transition: color 0.3s ease;
+            }
+            
+            /* 跳转按钮 - iOS风格，适配昼夜模式（反转颜色） */
+            .jump-btn {
+                background: var(--bg-primary) !important;
+                color: var(--text-primary) !important;
+                border: 2px solid var(--text-primary) !important;
+                font-weight: 500;
+                box-shadow: 0 1px 3px var(--shadow-light);
+            }
+            
+            .jump-btn:hover:not(:disabled) {
+                background: var(--text-primary) !important;
+                color: var(--bg-primary) !important;
+                border-color: var(--text-primary) !important;
+                box-shadow: 0 2px 6px var(--shadow-medium);
+            }
+            
+            .jump-btn:active {
+                transform: scale(0.96) !important;
+                box-shadow: 0 1px 2px var(--shadow-light);
+            }
+                            
+            /* 响应式调整 */
+            @media (max-width: 768px) {
+                .pagination-controls {
+                    flex-direction: column;
+                    align-items: stretch;
+                }
+                
+                .page-navigation {
+                    justify-content: center;
+                    flex-wrap: wrap;
+                }
+            }
+            
+            /* 悬浮提示框样式 */
+            .cell-tooltip {
+                position: fixed;
+                background: rgba(0, 0, 0, 0.9);
+                color: #fff;
+                padding: 12px 16px;
+                border-radius: 6px;
+                font-size: 13px;
+                max-width: 400px;
+                word-wrap: break-word;
+                white-space: pre-wrap;
+                z-index: 10000;
+                pointer-events: none;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+                opacity: 0;
+                transition: opacity 0.2s ease-in-out;
+            }
+            
+            .cell-tooltip.show {
+                opacity: 1;
+            }
+        </style>
+                            </div>
+                </div>
+            </div>
+        </section>
+        <!-- shop area  -->
+
+        <!-- footer area css  -->
+        <footer class="bj_footer_area_two bj_footer_area_four" data-bg-color="#212833">
+            <div class="container">
+                <div class="footer_bottom d-flex justify-content-center">
+                    <p>© 2025 Jobseek. All Rights Reserved</p>
+                    </div>
+            </div>
+        </footer>
+    </div>
+    <!-- Back to top button -->
+    <a id="back-to-top" title="Back to Top"></a>
+    <!-- Optional JavaScript; choose one of the two! -->
+    <script src="assets/js/jquery-3.6.0.min.js"></script>
+
+    <!-- Option 2: Separate Popper and Bootstrap JS -->
+
+    <script src="assets/js/preloader.js"></script>
+    <script src="assets/js/popper.min.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/parallax.js"></script>
+    <script src="assets/js/imagesloaded.pkgd.min.js"></script>
+    <script src="assets/js/jquery.parallax-scroll.js"></script>
+    <script src="assets/js/jquery-ui.js"></script>
+    <script src="assets/js/jquery.nice-select.min.js"></script>
+    <script src="assets/js/wow.min.js"></script>
+    <script src="assets/js/custom.js"></script>
+    
+    <script>
+        // ==================== 自定义表单功能 ====================
+        
+        // 自定义表单筛选条件
+        let customFilterCriteria = {
+            industry: '',
+            nature: '',
+            position: '',
+            location: '',
+            object: '',
+            ddl: ''
+        };
+        
+        // 保存自定义表单设置到后端
+        async function saveCustomFilterSettings() {
+            try {
+                const userId = getCurrentUserId();
+                if (!userId) {
+                    console.log('⚠️ 未登录，自定义表单设置未保存');
+                    return;
+                }
+                
+                const response = await fetch('/api/user/custom-filter', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        user_id: userId,
+                        ...customFilterCriteria
+                    })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    console.log('✅ 自定义表单设置已保存到服务器');
+                } else if (response.status === 401) {
+                    console.log('⚠️ 未登录，自定义表单设置未保存');
+                } else {
+                    const error = await response.json();
+                    console.error('保存自定义表单设置失败:', error.detail || response.statusText);
+                }
+            } catch (error) {
+                console.error('保存自定义表单设置出错:', error);
+            }
+        }
+        
+        // 从后端加载自定义表单设置
+        async function loadCustomFilterSettings() {
+            try {
+                const userId = getCurrentUserId();
+                if (!userId) {
+                    console.log('⚠️ 未登录，无法加载自定义表单设置');
+                    return;
+                }
+                
+                const response = await fetch(`/api/user/custom-filter?user_id=${userId}`, {
+                    method: 'GET'
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.success && data.settings) {
+                        // 恢复自定义表单设置
+                        customFilterCriteria = data.settings;
+                        
+                        // 更新表单字段值
+                        if (data.settings.industry) {
+                            document.getElementById('customIndustry').value = data.settings.industry;
+                        }
+                        if (data.settings.nature) {
+                            document.getElementById('customNature').value = data.settings.nature;
+                        }
+                        if (data.settings.position) {
+                            document.getElementById('customPosition').value = data.settings.position;
+                        }
+                        if (data.settings.location) {
+                            document.getElementById('customLocation').value = data.settings.location;
+                        }
+                        if (data.settings.object) {
+                            document.getElementById('customObject').value = data.settings.object;
+                        }
+                        if (data.settings.ddl) {
+                            document.getElementById('customDdl').value = data.settings.ddl;
+                        }
+                        
+                        console.log('✅ 已加载自定义表单设置:', data.settings);
+                        
+                        // 如果有设置，自动应用筛选
+                        const hasSettings = Object.values(data.settings).some(v => v !== '');
+                        if (hasSettings) {
+                            console.log('📋 检测到已保存的自定义表单设置，可随时应用');
+                        }
+                    }
+                } else if (response.status === 401) {
+                    console.log('⚠️ 未登录，无法加载自定义表单设置');
+                } else {
+                    const error = await response.json();
+                    console.error('加载自定义表单设置失败:', error.detail || response.statusText);
+                }
+            } catch (error) {
+                console.error('加载自定义表单设置出错:', error);
+            }
+        }
+        
+        // 初始化自定义表单下拉框选项（从表格数据中动态获取）
+        function initCustomFilterOptions() {
+            if (!tableData || tableData.length === 0) {
+                console.warn('tableData 未加载，无法初始化下拉框选项');
+                return;
+            }
+            
+            // 获取行业的唯一值
+            const industries = new Set();
+            tableData.forEach(row => {
+                if (row.industry && row.industry !== '暂无') {
+                    industries.add(row.industry.trim());
+                }
+            });
+            
+            // 填充行业下拉框
+            const industrySelect = document.getElementById('customIndustry');
+            const currentIndustry = industrySelect.value;
+            industrySelect.innerHTML = '<option value="">不限</option>';
+            Array.from(industries).sort().forEach(industry => {
+                const option = document.createElement('option');
+                option.value = industry;
+                option.textContent = industry;
+                if (industry === currentIndustry) {
+                    option.selected = true;
+                }
+                industrySelect.appendChild(option);
+            });
+            
+            // 获取性质的唯一值
+            const natures = new Set();
+            tableData.forEach(row => {
+                if (row.nature && row.nature !== '暂无') {
+                    natures.add(row.nature.trim());
+                }
+            });
+            
+            // 填充性质下拉框
+            const natureSelect = document.getElementById('customNature');
+            const currentNature = natureSelect.value;
+            natureSelect.innerHTML = '<option value="">不限</option>';
+            Array.from(natures).sort().forEach(nature => {
+                const option = document.createElement('option');
+                option.value = nature;
+                option.textContent = nature;
+                if (nature === currentNature) {
+                    option.selected = true;
+                }
+                natureSelect.appendChild(option);
+            });
+        }
+        
+        // 直接应用自定义表单（点击自定义表单项）
+        function applyCustomFilterDirect() {
+            // 检查是否有保存的筛选条件
+            const hasSettings = Object.values(customFilterCriteria).some(v => v !== '');
+            
+            if (!hasSettings) {
+                // 如果没有保存的条件，提示用户先设置
+                showToast('请先点击设置按钮配置筛选条件');
+                return;
+            }
+            
+            // 清除所有预设筛选的激活状态
+            document.querySelectorAll('.filter-preset-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // 激活自定义表单按钮
+            const toggle = document.getElementById('customFilterToggle');
+            if (toggle) {
+                toggle.classList.add('active');
+            }
+            
+            // 直接应用已保存的筛选条件
+            applyCustomFilter();
+        }
+        
+        // 打开自定义表单设置界面（点击设置按钮）
+        function openCustomFilterSettings() {
+            const panel = document.getElementById('customFilterPanel');
+            const toggle = document.getElementById('customFilterToggle');
+            
+            // 如果面板已经打开，关闭它
+            if (panel.classList.contains('show')) {
+                panel.classList.remove('show');
+                return;
+            }
+            
+            // 初始化下拉框选项
+            initCustomFilterOptions();
+            
+            // 先临时显示panel以获取其高度（使用 CSS 类）
+            panel.classList.add('show');
+            panel.style.visibility = 'hidden';
+            
+            // 计算位置
+            const rect = toggle.getBoundingClientRect();
+            const panelWidth = 280;
+            const panelHeight = panel.offsetHeight;
+            
+            // 获取侧边栏
+            const sidebar = document.querySelector('.shop_sidebar');
+            const sidebarRect = sidebar.getBoundingClientRect();
+            
+            // 水平位置：按钮右侧 12px
+            let left = rect.right + 12;
+            
+            // 垂直位置：让表单底部与侧边栏底部对齐
+            let top = sidebarRect.bottom - panelHeight;
+            
+            // 确保不超出屏幕顶部
+            if (top < 20) {
+                top = 20;
+            }
+            
+            // 如果面板右侧会超出屏幕，则显示在按钮左侧
+            if (left + panelWidth > window.innerWidth - 20) {
+                left = rect.left - panelWidth - 12;
+            }
+            
+            panel.style.left = left + 'px';
+            panel.style.top = top + 'px';
+            
+            // 恢复可见性（移除临时的 hidden）
+            panel.style.visibility = '';
+            
+            // 初始化拖动功能
+            initDraggable(panel);
+        }
+        
+        // 拖动功能
+        function initDraggable(panel) {
+            const header = panel.querySelector('.custom-filter-header');
+            if (!header) return;
+            
+            let isDragging = false;
+            let currentX;
+            let currentY;
+            let initialX;
+            let initialY;
+            
+            header.addEventListener('mousedown', function(e) {
+                isDragging = true;
+                initialX = e.clientX - parseInt(panel.style.left || 0);
+                initialY = e.clientY - parseInt(panel.style.top || 0);
+                
+                header.style.cursor = 'grabbing';
+            });
+            
+            document.addEventListener('mousemove', function(e) {
+                if (isDragging) {
+                    e.preventDefault();
+                    currentX = e.clientX - initialX;
+                    currentY = e.clientY - initialY;
+                    
+                    // 限制在屏幕范围内
+                    const maxX = window.innerWidth - panel.offsetWidth;
+                    const maxY = window.innerHeight - panel.offsetHeight;
+                    
+                    currentX = Math.max(0, Math.min(currentX, maxX));
+                    currentY = Math.max(0, Math.min(currentY, maxY));
+                    
+                    panel.style.left = currentX + 'px';
+                    panel.style.top = currentY + 'px';
+                }
+            });
+            
+            document.addEventListener('mouseup', function() {
+                if (isDragging) {
+                    isDragging = false;
+                    header.style.cursor = 'move';
+                }
+            });
+        }
+        
+        // 关闭自定义表单面板（只关闭面板，不移除选中框）
+        function closeCustomFilter() {
+            console.log('关闭自定义表单面板');
+            const panel = document.getElementById('customFilterPanel');
+            
+            if (panel) {
+                panel.classList.remove('show');
+                // 清除可能存在的行内样式
+                panel.style.display = '';
+                panel.style.visibility = '';
+                console.log('面板已关闭，选中框保持显示');
+            }
+        }
+        
+        // 解析日期字符串，兼容多种格式
+        function parseDate(dateStr) {
+            if (!dateStr) return null;
+            
+            // 移除空格
+            dateStr = dateStr.trim();
+            
+            // 尝试各种日期格式
+            // 格式1: YYYY/MM/DD, YYYY-MM-DD, YYYY.MM.DD
+            let match = dateStr.match(/(\d{4})[-/.年](\d{1,2})[-/.月](\d{1,2})/);
+            if (match) {
+                const year = parseInt(match[1]);
+                const month = parseInt(match[2]) - 1; // 月份从0开始
+                const day = parseInt(match[3]);
+                return new Date(year, month, day);
+            }
+            
+            // 格式2: MM/DD, MM-DD (假设是当年或下一年)
+            match = dateStr.match(/(\d{1,2})[-/.](\d{1,2})/);
+            if (match) {
+                const currentYear = new Date().getFullYear();
+                const month = parseInt(match[1]) - 1;
+                const day = parseInt(match[2]);
+                let date = new Date(currentYear, month, day);
+                
+                // 如果日期已过，则认为是明年
+                if (date < new Date()) {
+                    date = new Date(currentYear + 1, month, day);
+                }
+                return date;
+            }
+            
+            // 尝试直接解析
+            const date = new Date(dateStr);
+            return isNaN(date.getTime()) ? null : date;
+        }
+        
+        // 应用自定义表单筛选
+        function applyCustomFilter(fromPanel = false) {
+            console.log('应用自定义表单');
+            
+            // 如果是从面板调用，更新筛选条件
+            if (fromPanel) {
+                // 获取所有输入值
+                customFilterCriteria = {
+                    industry: document.getElementById('customIndustry').value.trim(),
+                    nature: document.getElementById('customNature').value.trim(),
+                    position: document.getElementById('customPosition').value.trim(),
+                    location: document.getElementById('customLocation').value.trim(),
+                    object: document.getElementById('customObject').value.trim(),
+                    ddl: document.getElementById('customDdl').value.trim()
+                };
+                
+                // 检查是否有任何筛选条件
+                const hasAnyFilter = Object.values(customFilterCriteria).some(value => value !== '');
+                
+                if (!hasAnyFilter) {
+                    showToast('请至少输入一个筛选条件');
+                    return;
+                }
+                
+                // 关闭设置面板
+                closeCustomFilter();
+            }
+            
+            // 检查是否有筛选条件（用于直接应用）
+            const hasAnyFilter = Object.values(customFilterCriteria).some(value => value !== '');
+            
+            if (!hasAnyFilter) {
+                showToast('请先设置筛选条件');
+                return;
+            }
+            
+            // 清除预设筛选的激活状态
+            document.querySelectorAll('.filter-preset-item[data-preset]').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // 激活自定义表单按钮
+            const toggle = document.getElementById('customFilterToggle');
+            if (toggle) {
+                toggle.classList.add('active');
+            }
+            
+            // 清除搜索状态
+            currentSearchTerm = '';
+            searchFilteredData = [];
+            const searchInput = document.getElementById('sidebarSearchInput');
+            if (searchInput) {
+                searchInput.value = '';
+            }
+            
+            // 应用自定义筛选
+            filteredData = tableData.filter(row => {
+                // 行业筛选（精确匹配）
+                if (customFilterCriteria.industry && row.industry.trim() !== customFilterCriteria.industry) {
+                    return false;
+                }
+                
+                // 性质筛选（精确匹配）
+                if (customFilterCriteria.nature && row.nature.trim() !== customFilterCriteria.nature) {
+                    return false;
+                }
+                
+                // 职位筛选
+                if (customFilterCriteria.position && !row.position.toLowerCase().includes(customFilterCriteria.position.toLowerCase())) {
+                    return false;
+                }
+                
+                // 地点筛选
+                if (customFilterCriteria.location && !row.location.toLowerCase().includes(customFilterCriteria.location.toLowerCase())) {
+                    return false;
+                }
+                
+                // 面向对象筛选
+                if (customFilterCriteria.object && !row.object.toLowerCase().includes(customFilterCriteria.object.toLowerCase())) {
+                    return false;
+                }
+                
+                // 截止时间筛选（天数范围：今天到未来N天）
+                if (customFilterCriteria.ddl) {
+                    // customFilterCriteria.ddl 现在是天数字符串（如 "7", "30"等）
+                    const days = parseInt(customFilterCriteria.ddl);
+                    
+                    if (days && days > 0) {
+                        // 获取今天的日期（只比较日期，不比较时间）
+                        const today = new Date();
+                        today.setHours(0, 0, 0, 0);
+                        
+                        // 计算截止日期：今天 + N天
+                        const endDate = new Date(today);
+                        endDate.setDate(endDate.getDate() + days);
+                        endDate.setHours(23, 59, 59, 999);
+                        
+                        // 解析行数据中的截止日期
+                        const ddlValue = row.ddl || row._ddl || '';
+                        const rowDeadline = parseDate(ddlValue);
+                        
+                        if (!rowDeadline) {
+                            // 如果行数据的日期无法解析，则排除
+                            return false;
+                        }
+                        
+                        // 筛选：今天 <= 截止时间 <= 今天+N天
+                        if (rowDeadline < today || rowDeadline > endDate) {
+                            return false;
+                        }
+                    }
+                }
+                
+                return true;
+            });
+            
+            // 对筛选后的数据进行日期倒序排序
+            filteredData.sort((a, b) => {
+                const dateA = new Date(a.updateDate);
+                const dateB = new Date(b.updateDate);
+                return dateB - dateA;
+            });
+            
+            // 重置到第一页
+            currentPage = 1;
+            renderTable();
+            
+            // 显示筛选结果提示
+            const filterCount = Object.values(customFilterCriteria).filter(v => v !== '').length;
+            
+            // 如果使用了日期筛选，显示日期范围
+            let toastMessage = `✨ 已应用 ${filterCount} 个筛选条件，找到 ${filteredData.length} 条记录`;
+            if (customFilterCriteria.ddl) {
+                const days = parseInt(customFilterCriteria.ddl);
+                if (days && days > 0) {
+                    const today = new Date();
+                    const endDate = new Date(today);
+                    endDate.setDate(endDate.getDate() + days);
+                    
+                    // 根据天数显示友好的文本
+                    let timeText = '';
+                    if (days === 1) {
+                        timeText = '明日截止';
+                    } else if (days === 7) {
+                        timeText = '一周内截止';
+                    } else if (days === 15) {
+                        timeText = '15天内截止';
+                    } else if (days === 30) {
+                        timeText = '30天内截止';
+                    } else {
+                        timeText = `未来${days}天内`;
+                    }
+                    
+                    toastMessage = `📅 ${timeText}（${today.toLocaleDateString('zh-CN')} - ${endDate.toLocaleDateString('zh-CN')}），找到 ${filteredData.length} 条记录`;
+                }
+            }
+            
+            showToast(toastMessage);
+            console.log(`应用自定义表单: ${filterCount} 个条件, 筛选后数据: ${filteredData.length} 条`);
+            
+            // 保存自定义表单设置到后端
+            saveCustomFilterSettings();
+        }
+        
+        // 清除自定义表单
+        function clearCustomFilter() {
+            // 清空所有输入框
+            document.getElementById('customIndustry').value = '';
+            document.getElementById('customNature').value = '';
+            document.getElementById('customPosition').value = '';
+            document.getElementById('customLocation').value = '';
+            document.getElementById('customObject').value = '';
+            document.getElementById('customDdl').value = '';
+            
+            // 重置筛选条件
+            customFilterCriteria = {
+                industry: '',
+                nature: '',
+                position: '',
+                location: '',
+                object: '',
+                ddl: ''
+            };
+            
+            // 移除自定义表单按钮的active状态
+            const toggle = document.getElementById('customFilterToggle');
+            if (toggle) {
+                toggle.classList.remove('active');
+            }
+            
+            // 关闭设置面板
+            closeCustomFilter();
+            
+            // 恢复到"全部"预设
+            applyPresetFilter('all');
+            
+            // 清除后端保存的设置
+            saveCustomFilterSettings();
+            
+            showToast('已清除自定义表单条件');
+        }
+        
+        // ==================== 预设筛选功能 ====================
+        
+        // 海外地点列表（从postion_dict.txt）
+        const overseasLocations = '阿富汗、阿尔巴尼亚、阿尔及利亚、安道尔、安哥拉、安提瓜和巴布达、阿根廷、亚美尼亚、澳大利亚、奥地利、阿塞拜疆、巴哈马、巴林、孟加拉国、巴巴多斯、白俄罗斯、比利时、伯利兹、贝宁、不丹、玻利维亚、波黑、博茨瓦纳、巴西、文莱、保加利亚、布基纳法索、布隆迪、柬埔寨、喀麦隆、加拿大、佛得角、中非共和国、乍得、智利、哥伦比亚、科摩罗、刚果共和国、刚果民主共和国、库克群岛、哥斯达黎加、科特迪瓦、克罗地亚、古巴、塞浦路斯、捷克、丹麦、吉布提、多米尼克、多米尼加、厄瓜多尔、埃及、萨尔瓦多、赤道几内亚、厄立特里亚、爱沙尼亚、埃塞俄比亚、斐济、芬兰、法国、加蓬、冈比亚、格鲁吉亚、德国、加纳、希腊、格林纳达、危地马拉、几内亚、几内亚比绍、圭亚那、海地、洪都拉斯、匈牙利、冰岛、印度、印度尼西亚、伊朗、伊拉克、爱尔兰、以色列、意大利、牙买加、日本、约旦、哈萨克斯坦、肯尼亚、基里巴斯、韩国、科索沃、科威特、吉尔吉斯斯坦、老挝、拉脱维亚、黎巴嫩、莱索托、利比里亚、利比亚、列支敦士登、立陶宛、卢森堡、马达加斯加、马拉维、马来西亚、马尔代夫、马耳他、马绍尔群岛、毛里塔尼亚、毛里求斯、墨西哥、密克罗尼西亚联邦、摩尔多瓦、摩纳哥、蒙古国、黑山、摩洛哥、莫桑比克、缅甸、纳米比亚、瑙鲁、尼泊尔、荷兰、新西兰、尼加拉瓜、尼日尔、尼日利亚、纽埃、北塞浦路斯、北马其顿、挪威、阿曼、巴基斯坦、帕劳、巴勒斯坦、巴拿马、巴布亚新几内亚、巴拉圭、朝鲜、秘鲁、菲律宾、波兰、葡萄牙、卡塔尔、罗马尼亚、俄罗斯、卢旺达、圣基茨和尼维斯、圣卢西亚、圣文森特和格林纳丁斯、萨摩亚、圣马力诺、圣多美和普林西比、沙特阿拉伯、塞内加尔、塞尔维亚、塞拉利昂、新加坡、斯洛伐克、斯洛文尼亚、所罗门群岛、索马里、南非、南苏丹、西班牙、斯里兰卡、苏丹、苏里南、瑞典、瑞士、叙利亚、塔吉克斯坦、坦桑尼亚、泰国、东帝汶、多哥、汤加、特立尼达和多巴哥、突尼斯、土耳其、土库曼斯坦、图瓦卢、乌干达、乌克兰、阿拉伯联合酋长国、英国、美国、乌拉圭、乌兹别克斯坦、瓦努阿图、梵蒂冈、委内瑞拉、越南、也门、赞比亚、津巴布韦、台湾、香港、澳门、亚洲、欧洲、非洲、北美洲、南美洲、大洋洲、南极洲、中东、北美、南美、北欧、全球、世界'.split('、');
+        
+        // 应用预设筛选
+        function applyPresetFilter(presetType) {
+            // 更新UI状态（清除所有筛选项的激活状态，包括自定义表单）
+            document.querySelectorAll('.filter-preset-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector(`.filter-preset-item[data-preset="${presetType}"]`)?.classList.add('active');
+            
+            // 关闭自定义表单面板
+            closeCustomFilter();
+            
+            // 清除搜索状态
+            currentSearchTerm = '';
+            searchFilteredData = [];
+            const searchInput = document.getElementById('sidebarSearchInput');
+            if (searchInput) {
+                searchInput.value = '';
+            }
+            
+            // 清除所有筛选条件
+            filters = {
+                position: [],
+                location: [],
+                major: [],
+                nature: [],
+                industry: []
+            };
+            
+            // 根据预设类型应用筛选
+            let presetFilteredData = [];
+            
+            switch(presetType) {
+                case 'all':
+                    // 校招网申汇总 - 显示全部
+                    presetFilteredData = [...tableData];
+                    break;
+                    
+                case 'state-owned':
+                    // 央国企 - 性质：事业单位 + 国央企
+                    presetFilteredData = tableData.filter(row => {
+                        const nature = row.nature || '';
+                        return nature.includes('事业单位') || nature.includes('国央企');
+                    });
+                    break;
+                    
+                case 'finance':
+                    // 金融银行类 - 行业：金融
+                    presetFilteredData = tableData.filter(row => {
+                        const industry = row.industry || '';
+                        return industry.includes('金融');
+                    });
+                    break;
+                    
+                case 'ai':
+                    // AI&人工智能类 - 职位：包含"人工智能"或"AI"
+                    presetFilteredData = tableData.filter(row => {
+                        const position = row.position || '';
+                        return position.includes('人工智能') || position.includes('AI') || position.includes('ai');
+                    });
+                    break;
+                    
+                case 'foreign':
+                    // 外企 - 性质：外企
+                    presetFilteredData = tableData.filter(row => {
+                        const nature = row.nature || '';
+                        return nature.includes('外企');
+                    });
+                    break;
+                    
+                case 'overseas':
+                    // 海外工作 - 地点：包含任意海外地点
+                    presetFilteredData = tableData.filter(row => {
+                        const location = row.location || '';
+                        return overseasLocations.some(country => location.includes(country));
+                    });
+                    break;
+                    
+                case 'previous':
+                    // 往届可投 - 面向对象：24届 + 25届
+                    presetFilteredData = tableData.filter(row => {
+                        const object = row.object || '';
+                        return object.includes('24届') || object.includes('25届');
+                    });
+                    break;
+                    
+                case 'week':
+                    // 一周内截止 - 截止时间：当前日期7天内（含7天）
+                    const today = new Date();
+                    today.setHours(0, 0, 0, 0);
+                    const sevenDaysLater = new Date(today);
+                    sevenDaysLater.setDate(today.getDate() + 7);
+                    
+                    presetFilteredData = tableData.filter(row => {
+                        const ddl = row.ddl || row._ddl || '';
+                        if (!ddl || ddl === '暂无') return false;
+                        
+                        try {
+                            // 尝试解析日期
+                            const ddlDate = new Date(ddl);
+                            if (isNaN(ddlDate.getTime())) return false;
+                            
+                            ddlDate.setHours(0, 0, 0, 0);
+                            return ddlDate >= today && ddlDate <= sevenDaysLater;
+                        } catch (e) {
+                            return false;
+                        }
+                    });
+                    break;
+                    
+                case 'summer-intern':
+                    // 暑期实习 - type字段为"暑期实习"
+                    presetFilteredData = tableData.filter(row => {
+                        const type = row.type || '';
+                        return type === '暑期实习';
+                    });
+                    console.log(`暑期实习筛选结果: ${presetFilteredData.length} 条数据`);
+                    // 调试：输出前3条数据的type字段
+                    if (presetFilteredData.length > 0) {
+                        console.log('前3条暑期实习数据:', presetFilteredData.slice(0, 3).map(r => ({company: r.company, type: r.type})));
+                    } else {
+                        // 如果没有数据，输出所有type的统计
+                        const typeStats = {};
+                        tableData.forEach(row => {
+                            const t = row.type || '空值';
+                            typeStats[t] = (typeStats[t] || 0) + 1;
+                        });
+                        console.log('所有type统计:', typeStats);
+                    }
+                    break;
+                    
+                default:
+                    presetFilteredData = [...tableData];
+            }
+            
+            // 更新filteredData并渲染
+            filteredData = presetFilteredData;
+            
+            // 对筛选后的数据进行日期倒序排序
+            filteredData.sort((a, b) => {
+                const dateA = new Date(a.updateDate);
+                const dateB = new Date(b.updateDate);
+                return dateB - dateA;
+            });
+            
+            // 重置到第一页
+            currentPage = 1;
+            renderTable();
+            
+            console.log(`应用预设筛选: ${presetType}, 筛选后数据: ${filteredData.length} 条`);
+        }
+        
+        // ==================== 小猫点击功能 ====================
+        
+        // 点击小猫显示"offer+1"动画
+        function clickLuckyCat(event) {
+            event.preventDefault(); // 阻止链接跳转
+            event.stopPropagation(); // 阻止事件冒泡
+            
+            const cat = document.getElementById('luckyCat');
+            if (!cat) return;
+            
+            // 触发小猫放大缩小动画
+            cat.classList.remove('animate');
+            void cat.offsetWidth; // 强制重排以重启动画
+            cat.classList.add('animate');
+            
+            // 动画结束后移除class
+            setTimeout(() => {
+                cat.classList.remove('animate');
+            }, 400);
+            
+            // 创建"offer+1"弹出元素
+            const popup = document.createElement('div');
+            popup.className = 'offer-popup';
+            
+            // 随机显示不同的祝福语
+            const messages = [
+                'Offer+1 🎉',
+                'Offer+1 ✨',
+                'Offer+1 🎊',
+                'Offer+1 💼',
+                'Offer+1 🌟',
+                'Offer+1 🍀',
+                'Offer+1 ✨',
+                'Offer+1 🌈'
+            ];
+            popup.textContent = messages[Math.floor(Math.random() * messages.length)];
+            
+            // 添加到小猫元素中
+            cat.appendChild(popup);
+            
+            // 1.5秒后移除元素（与动画时长一致）
+            setTimeout(() => {
+                if (popup && popup.parentNode) {
+                    popup.parentNode.removeChild(popup);
+                }
+            }, 1500);
+        }
+        
+        // ==================== Excel表格分页功能 ====================
+        
+        let tableData = [];
+        let filteredData = []; // 筛选后的数据
+        let searchFilteredData = []; // 搜索过滤后的数据
+        let currentSearchTerm = ''; // 当前搜索词
+        let currentPage = 1;
+        let pageSize = 30;
+        let totalDataRows = 0;
+        
+        // 筛选器状态
+        let filters = {
+            position: [],  // 岗位筛选
+            location: [],  // 地点筛选
+            major: [],     // 专业筛选
+            nature: [],    // 性质筛选
+            industry: []   // 行业筛选
+        };
+        
+        // 从 localStorage 加载筛选状态（已废弃，使用预设筛选）
+        function loadFiltersFromStorage() {
+            // 不再需要加载旧的筛选状态
+        }
+        
+        // 保存筛选状态到 localStorage（已废弃）
+        function saveFiltersToStorage() {
+            // 不再需要保存筛选状态
+        }
+        
+        // 从后端API获取数据（改为从数据库读取）
+        async function fetchDataFromBackend() {
+            try {
+                console.log('正在从数据库获取数据...');
+                const response = await fetch(`${window.location.origin}/api/jobs`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const result = await response.json();
+                console.log('数据库数据获取成功:', result);
+                
+                if (result.code === 0 && result.data && result.data.records) {
+                    // 数据库返回的数据已经是处理好的格式，直接使用
+                    const processedData = result.data.records.map(record => {
+                        return {
+                            operation: '查看',
+                            updateDate: record.updateDate || '暂无',
+                            company: record.company || '暂无',
+                            announcementLink: record.announcementLink || '暂无',
+                            submitLink: record.submitLink || '暂无',
+                            industry: record.industry || '暂无',
+                            nature: record.nature || '暂无',
+                            position: record.position || '暂无',
+                            location: record.location || '暂无',
+                            object: record.object || '暂无',
+                            ddl: record.ddl || '暂无',
+                            type: record.type || '',  // 添加type字段用于筛选（隐藏字段）
+                            // 保存原始链接和飞书记录ID用于点击事件和收藏
+                            _announcementUrl: record._announcementUrl,
+                            _submitUrl: record._submitUrl,
+                            _title: record._title,
+                            _ddl: record._ddl,
+                            _feishu_record_id: record.feishu_record_id  // 保存飞书记录ID
+                        };
+                    });
+                    
+                    // 按更新日期倒序排序（最新的在前面）
+                    processedData.sort((a, b) => {
+                        const dateA = new Date(a.updateDate);
+                        const dateB = new Date(b.updateDate);
+                        return dateB - dateA; // 倒序排序
+                    });
+                    
+                    tableData = processedData;
+                    filteredData = [...tableData]; // 初始化筛选数据
+                    totalDataRows = tableData.length;
+                    console.log(`成功加载 ${totalDataRows} 条数据`);
+                    
+                } else {
+                    throw new Error('数据格式错误');
+                }
+            } catch (error) {
+                console.error('请等待:', error);
+                alert('请等待');
+                // 如果获取失败，使用默认数据
+                initDefaultData();
+            }
+        }
+        
+        // 格式化日期
+        function formatDate(dateString) {
+            if (!dateString) return null;
+            try {
+                const date = new Date(dateString);
+                if (isNaN(date.getTime())) return null;
+                return date.toLocaleDateString('zh-CN');
+            } catch (e) {
+                return null;
+            }
+        }
+        
+        // 提取文本内容
+        function extractTextFromField(field) {
+            if (!field) return '';
+            if (typeof field === 'string') return field;
+            if (Array.isArray(field)) {
+                return field.map(item => item.text || '').join(', ');
+            }
+            if (typeof field === 'object' && field.text) {
+                return field.text;
+            }
+            return String(field);
+        }
+        
+        // 显示错误信息
+        function showError(message) {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="10" style="text-align: center; padding: 40px; color: #666;">
+                        <div style="font-size: 16px; margin-bottom: 10px;">⚠️ ${message}</div>
+                        <button onclick="refreshData()" style="padding: 8px 16px; background: #1890ff; color: white; border: none; border-radius: 4px; cursor: pointer;">重新加载</button>
+                    </td>
+                </tr>
+            `;
+        }
+        
+        // 初始化默认数据（备用）
+        function initDefaultData() {
+            tableData = [];
+            for (let i = 1; i <= 10; i++) {
+                tableData.push({
+                    operation: '暂无',
+                    updateDate: '暂无',
+                    company: '暂无',
+                    announcementLink: '暂无',
+                    submitLink: '暂无',
+                    industry: '暂无',
+                    nature: '暂无',
+                    position: '暂无',
+                    location: '暂无',
+                    object: '暂无'
+                });
+            }
+            filteredData = [...tableData]; // 初始化筛选数据
+            renderTable();
+        }
+        
+        // 应用筛选
+        function applyFilters() {
+            // 如果所有筛选器都为空，显示全部数据
+            const hasActiveFilters = Object.values(filters).some(arr => arr.length > 0);
+            
+            if (!hasActiveFilters) {
+                filteredData = [...tableData];
+            } else {
+                filteredData = tableData.filter(row => {
+                    // 岗位筛选：对应职位列
+                    if (filters.position.length > 0) {
+                        const matchPosition = filters.position.some(value => 
+                            row.position && row.position.includes(value)
+                        );
+                        if (!matchPosition) return false;
+                    }
+                    
+                    // 地点筛选：对应地点列
+                    if (filters.location.length > 0) {
+                        const matchLocation = filters.location.some(value => 
+                            row.location && row.location.includes(value)
+                        );
+                        if (!matchLocation) return false;
+                    }
+                    
+                    // 专业筛选：对应职位列
+                    if (filters.major.length > 0) {
+                        const matchMajor = filters.major.some(value => 
+                            row.position && row.position.includes(value)
+                        );
+                        if (!matchMajor) return false;
+                    }
+                    
+                    // 性质筛选：对应性质列
+                    if (filters.nature.length > 0) {
+                        const matchNature = filters.nature.some(value => 
+                            row.nature && row.nature.includes(value)
+                        );
+                        if (!matchNature) return false;
+                    }
+                    
+                    // 行业筛选：对应行业列
+                    if (filters.industry.length > 0) {
+                        const matchIndustry = filters.industry.some(value => 
+                            row.industry && row.industry.includes(value)
+                        );
+                        if (!matchIndustry) return false;
+                    }
+                    
+                    return true;
+                });
+            }
+            
+            // 对筛选后的数据也进行日期倒序排序
+            filteredData.sort((a, b) => {
+                const dateA = new Date(a.updateDate);
+                const dateB = new Date(b.updateDate);
+                return dateB - dateA; // 倒序排序
+            });
+            
+            // 重置到第一页
+            currentPage = 1;
+            renderTable();
+        }
+        
+        // 规范化URL，确保有正确的协议前缀
+        function normalizeUrl(url) {
+            if (!url || url === '暂无') return url;
+            
+            // 去除首尾空格
+            url = url.trim();
+            
+            // 如果已经有协议，直接返回
+            if (url.match(/^https?:\/\//i)) {
+                return url;
+            }
+            
+            // 如果是www开头，添加https://
+            if (url.match(/^www\./i)) {
+                return 'https://' + url;
+            }
+            
+            // 如果看起来像域名（包含点且不是相对路径），添加https://
+            if (url.includes('.') && !url.startsWith('/')) {
+                return 'https://' + url;
+            }
+            
+            return url;
+        }
+        
+        // 渲染表格数据
+        function renderTable() {
+            const tbody = document.getElementById('tableBody');
+            
+            // 数据优先级：搜索过滤 > 侧边栏筛选 > 原始数据
+            let baseData;
+            if (currentSearchTerm) {
+                // 如果有搜索词，使用搜索过滤后的数据
+                baseData = searchFilteredData;
+            } else if (filteredData.length > 0 || Object.values(filters).some(arr => arr.length > 0)) {
+                // 否则使用侧边栏筛选后的数据
+                baseData = filteredData;
+            } else {
+                // 否则使用原始数据
+                baseData = tableData;
+            }
+            
+            // 再应用列筛选
+            const dataToRender = applyColumnFiltersToData(baseData);
+            
+            totalDataRows = dataToRender.length;
+            document.getElementById('totalRows').textContent = totalDataRows;
+            
+            const start = (currentPage - 1) * pageSize;
+            const end = Math.min(start + pageSize, totalDataRows);
+            
+            let html = '';
+            for (let i = start; i < end; i++) {
+                const row = dataToRender[i];
+                
+                // 处理公告链接（规范化URL）
+                const announcementLinkHtml = row._announcementUrl 
+                    ? `<a href="${normalizeUrl(row._announcementUrl)}" target="_blank" style="color: #1890ff; text-decoration: none;">查看公告</a>`
+                    : '暂无';
+                
+                // 处理投递链接（规范化URL）
+                const submitLinkHtml = row._submitUrl 
+                    ? `<a href="${normalizeUrl(row._submitUrl)}" target="_blank" style="color: #1890ff; text-decoration: none;">去投递</a>`
+                    : row.submitLink;
+                
+                html += `
+                    <tr data-feishu-record-id="${row._feishu_record_id || ''}">
+                        <td data-col="0" style="text-align: center;">
+                            <i class="far fa-heart heart-icon" onclick="toggleHeart(this)" style="cursor: pointer; font-size: 18px; color: #999;"></i>
+                        </td>
+                        <td data-col="1">${row.updateDate}</td>
+                        <td data-col="2" class="hoverable-cell">${row.company}</td>
+                        <td data-col="3">${announcementLinkHtml}</td>
+                        <td data-col="4">${submitLinkHtml}</td>
+                        <td data-col="5">${row.industry}</td>
+                        <td data-col="6">${row.nature}</td>
+                        <td data-col="7" class="hoverable-cell">${row.position}</td>
+                        <td data-col="8" class="hoverable-cell">${row.location}</td>
+                        <td data-col="9" class="hoverable-cell">${row.object}</td>
+                        <td data-col="10" class="hoverable-cell">${row.ddl}</td>
+                    </tr>
+                `;
+            }
+            tbody.innerHTML = html;
+            
+            updatePaginationInfo();
+            
+            // 重新标记已收藏的职位
+            markFavoriteJobs();
+            
+            // 重新应用搜索高亮（如果有搜索词）
+            if (currentSearchTerm) {
+                highlightCurrentPageResults(currentSearchTerm);
+            }
+        }
+        
+        // 更新分页信息
+        function updatePaginationInfo() {
+            const totalPages = Math.ceil(totalDataRows / pageSize);
+            document.getElementById('totalPages').textContent = totalPages;
+            document.getElementById('pageInput').value = currentPage;
+            document.getElementById('pageInput').max = totalPages;
+            
+            // 更新按钮状态
+            document.getElementById('firstBtn').disabled = currentPage === 1;
+            document.getElementById('prevBtn').disabled = currentPage === 1;
+            document.getElementById('nextBtn').disabled = currentPage === totalPages;
+            document.getElementById('lastBtn').disabled = currentPage === totalPages;
+        }
+        
+        // 切换心形图标（改为异步函数，调用后端API）
+        async function toggleHeart(element) {
+            // 检查是否登录
+            const userId = getCurrentUserId();
+            if (!userId) {
+                showToast('请先登录后再收藏职位');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 1500);
+                return;
+            }
+            
+            const tr = element.closest('tr');
+            const cells = tr.querySelectorAll('td');
+            
+            if (element.classList.contains('far')) {
+                // 空心变实心红色 - 添加到收藏
+                element.classList.remove('far');
+                element.classList.add('fas');
+                element.style.color = '#ff4d4f';
+                
+                // 获取当前行数据
+                // 获取当天日期（YYYY-MM-DD格式）
+                const today = new Date();
+                const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+                
+                // 获取当前筛选的职位和地点信息
+                let positionText = '';
+                let locationText = '';
+                
+                // 如果用户有筛选职位，填充职位信息
+                if (filters.position && filters.position.length > 0) {
+                    positionText = filters.position.join('、');
+                }
+                
+                // 如果用户有筛选地点，填充地点信息
+                if (filters.location && filters.location.length > 0) {
+                    locationText = filters.location.join('、');
+                }
+                
+                // 获取飞书记录ID
+                const feishuRecordId = tr.getAttribute('data-feishu-record-id');
+                
+                const rowData = {
+                    user_id: userId,
+                    feishu_record_id: feishuRecordId,  // 添加飞书记录ID
+                    updateDate: cells[1].textContent.trim(),
+                    company: cells[2].textContent.trim(),
+                    announcementUrl: cells[3].querySelector('a') ? cells[3].querySelector('a').href : null,
+                    submitUrl: cells[4].querySelector('a') ? cells[4].querySelector('a').href : null,
+                    industry: cells[5].textContent.trim(),
+                    nature: cells[6].textContent.trim(),
+                    position: positionText,  // 自动填充用户筛选的职位
+                    location: locationText,  // 自动填充用户筛选的地点
+                    object: cells[9].textContent.trim(),
+                    ddl: cells[10].textContent.trim(),
+                    // 新增字段，投递日期默认为今天，其他为空
+                    submitDate: todayStr,  // 默认为收藏当天
+                    progress: '',
+                    reminder: '',
+                    interviewLink: '',
+                    notes: ''
+                };
+                
+                // 调用后端API保存收藏
+                const result = await addFavoriteToServer(rowData);
+                
+                if (result.code === 0) {
+                    // 保存成功，将 favorite_id 存储在元素上
+                    element.dataset.favoriteId = result.data.favorite.id;
+                    
+                    // 显示提示（如果有自动填充，显示更详细的信息）
+                    let toastMessage = '已添加到我的收藏';
+                    if (positionText || locationText) {
+                        toastMessage += '\n已自动填充：';
+                        if (positionText) toastMessage += ` 职位[${positionText}]`;
+                        if (locationText) toastMessage += ` 地点[${locationText}]`;
+                    }
+                    showToast(toastMessage);
+                } else {
+                    // 保存失败，恢复图标状态
+                    element.classList.remove('fas');
+                    element.classList.add('far');
+                    element.style.color = '#999';
+                    showToast('添加失败：' + result.message);
+                }
+                
+            } else {
+                // 实心变空心灰色 - 从收藏中移除
+                const favoriteId = element.dataset.favoriteId;
+                
+                if (favoriteId) {
+                    // 调用后端API删除收藏
+                    const result = await deleteFavoriteFromServer(favoriteId, userId);
+                    
+                    if (result.code === 0) {
+                        element.classList.remove('fas');
+                        element.classList.add('far');
+                        element.style.color = '#999';
+                        delete element.dataset.favoriteId;
+                        showToast('已从收藏中移除');
+                    } else {
+                        showToast('删除失败：' + result.message);
+                    }
+                } else {
+                    // 如果没有 favoriteId，直接修改样式（降级处理）
+                    element.classList.remove('fas');
+                    element.classList.add('far');
+                    element.style.color = '#999';
+                    showToast('已从收藏中移除');
+                }
+            }
+        }
+        
+        // 显示提示消息
+        function showToast(message) {
+            // 创建toast元素
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #323232;
+                color: white;
+                padding: 12px 20px;
+                border-radius: 4px;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+                z-index: 10000;
+                font-size: 14px;
+                line-height: 1.6;
+                white-space: pre-line;
+            `;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            // 3秒后自动消失
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s';
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 2000);
+        }
+        
+        // 页面加载时检查已收藏的职位，并标记红心（改为异步函数，从后端获取数据）
+        async function markFavoriteJobs() {
+            const userId = getCurrentUserId();
+            if (!userId) return; // 未登录不标记
+            
+            // 从后端获取收藏列表
+            const favorites = await fetchFavorites(userId);
+            if (favorites.length === 0) return;
+            
+            const rows = document.querySelectorAll('#tableBody tr');
+            rows.forEach(row => {
+                const cells = row.querySelectorAll('td');
+                if (cells.length < 3) return;
+                
+                const feishuRecordId = row.getAttribute('data-feishu-record-id');
+                const company = cells[2].textContent.trim();
+                const updateDate = cells[1].textContent.trim();
+                const object = cells[9].textContent.trim();
+                
+                // 优先使用 feishu_record_id 匹配，否则使用公司名、更新日期和面向对象的组合
+                const favoriteMatch = favorites.find(job => {
+                    // 如果都有 feishu_record_id，优先使用它匹配
+                    if (feishuRecordId && job.feishu_record_id) {
+                        return job.feishu_record_id === feishuRecordId;
+                    }
+                    // 否则使用传统方式匹配
+                    return job.company === company && 
+                           job.updateDate === updateDate && 
+                           job.object === object;
+                });
+                
+                if (favoriteMatch) {
+                    const heartIcon = cells[0].querySelector('.heart-icon');
+                    if (heartIcon) {
+                        heartIcon.classList.remove('far');
+                        heartIcon.classList.add('fas');
+                        heartIcon.style.color = '#ff4d4f';
+                        // 将 favorite_id 存储在元素上，方便取消收藏时使用
+                        heartIcon.dataset.favoriteId = favoriteMatch.id;
+                    }
+                }
+            });
+        }
+        
+        // 更改每页显示数量
+        function changePageSize() {
+            const select = document.getElementById('pageSizeSelect');
+            pageSize = parseInt(select.value);
+            currentPage = 1;
+            renderTable();
+        }
+        
+        // 首页
+        function firstPage() {
+            currentPage = 1;
+            renderTable();
+        }
+        
+        // 上一页
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                renderTable();
+            }
+        }
+        
+        // 下一页
+        function nextPage() {
+            const totalPages = Math.ceil(totalDataRows / pageSize);
+            if (currentPage < totalPages) {
+                currentPage++;
+                renderTable();
+            }
+        }
+        
+        // 末页
+        function lastPage() {
+            const totalPages = Math.ceil(totalDataRows / pageSize);
+            currentPage = totalPages;
+            renderTable();
+        }
+        
+        // 跳转到指定页
+        function jumpToPage() {
+            const input = document.getElementById('pageInput');
+            const pageNum = parseInt(input.value);
+            const totalPages = Math.ceil(totalDataRows / pageSize);
+            
+            if (pageNum >= 1 && pageNum <= totalPages) {
+                currentPage = pageNum;
+                renderTable();
+            } else {
+                alert('请输入有效的页码（1-' + totalPages + '）');
+                input.value = currentPage;
+            }
+        }
+        
+        // 处理Enter键跳转
+        function handlePageJump(event) {
+            if (event.key === 'Enter') {
+                jumpToPage();
+                event.preventDefault();
+            }
+        }
+        
+        // 刷新数据功能
+        function refreshData() {
+            fetchDataFromBackend().then(() => {
+                renderTable();
+            });
+        }
+        
+        // 更新清除筛选按钮的颜色状态（已废弃）
+        function updateClearFilterButtonColor() {
+            // 不再需要
+        }
+        
+        // 处理复选框变化（已废弃）
+        function handleFilterChange(event) {
+            // 不再需要
+        }
+        
+        // 清除所有筛选
+        function clearAllFilters() {
+            // 清空筛选对象
+            filters = {
+                position: [],
+                location: [],
+                major: [],
+                nature: [],
+                industry: []
+            };
+            
+            // 清除 localStorage 中的筛选状态
+            localStorage.removeItem('jobFilters');
+            
+            // 应用"全部"预设（恢复到默认状态）
+            applyPresetFilter('all');
+            
+            // 显示提示
+            showToast('已清除所有筛选条件');
+        }
+        
+        // 初始化筛选器事件监听（已移除旧的复选框筛选）
+        function initFilterListeners() {
+            // 预设筛选已通过onclick直接绑定，无需额外监听
+        }
+        
+        // ==================== API 调用函数 ====================
+        
+        // 使用相对路径，通过Nginx反向代理访问后端API
+        const API_BASE_URL = window.location.origin;
+        
+        // 获取用户收藏列表
+        async function fetchFavorites(userId) {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/favorites?user_id=${userId}`);
+                const result = await response.json();
+                if (result.code === 0) {
+                    return result.data.favorites;
+                } else {
+                    console.error('获取收藏列表失败:', result.message);
+                    return [];
+                }
+            } catch (error) {
+                console.error('获取收藏列表异常:', error);
+                return [];
+            }
+        }
+        
+        // 添加收藏
+        async function addFavoriteToServer(favoriteData) {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/favorites`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(favoriteData)
+                });
+                const result = await response.json();
+                return result;
+            } catch (error) {
+                console.error('添加收藏异常:', error);
+                return { code: 1, message: '网络错误' };
+            }
+        }
+        
+        // 删除收藏
+        async function deleteFavoriteFromServer(favoriteId, userId) {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/favorites/${favoriteId}?user_id=${userId}`, {
+                    method: 'DELETE'
+                });
+                const result = await response.json();
+                return result;
+            } catch (error) {
+                console.error('删除收藏异常:', error);
+                return { code: 1, message: '网络错误' };
+            }
+        }
+        
+        // 检查是否已收藏
+        async function checkFavoriteStatus(userId, company, updateDate, objectText) {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/favorites/check`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        user_id: userId,
+                        company: company,
+                        updateDate: updateDate,
+                        object: objectText
+                    })
+                });
+                const result = await response.json();
+                if (result.code === 0) {
+                    return result.data;
+                } else {
+                    return { is_favorited: false, favorite_id: null };
+                }
+            } catch (error) {
+                console.error('检查收藏状态异常:', error);
+                return { is_favorited: false, favorite_id: null };
+            }
+        }
+        
+        // ==================== 昼夜模式切换功能 ====================
+        
+        // 初始化主题
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            updateThemeIcon(savedTheme);
+        }
+        
+        // 切换主题
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+            
+            console.log(`主题已切换: ${currentTheme} -> ${newTheme}`);
+        }
+        
+        // 更新主题图标
+        function updateThemeIcon(theme) {
+            const icon = document.getElementById('themeIcon');
+            if (!icon) return;
+            
+            if (theme === 'dark') {
+                // 夜间模式显示太阳图标（切换回白天）
+                // 使用 Font Awesome 的标准太阳图标（中间圆+周围光线）
+                icon.className = 'fas fa-sun';
+                icon.style.fontSize = '17px';
+            } else {
+                // 白天模式显示月牙图标（切换到夜间）
+                icon.className = 'fas fa-moon';
+                icon.style.fontSize = '16px';
+            }
+        }
+        
+        // ==================== 用户登录状态管理 ====================
+        
+        // 检查用户登录状态
+        function checkLoginStatus() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            const loginBtn = document.getElementById('loginBtn');
+            const userMenu = document.getElementById('userMenu');
+            
+            if (currentUser && currentUser.username) {
+                // 已登录，显示用户菜单
+                loginBtn.style.display = 'none';
+                userMenu.style.display = 'inline-block';
+                document.getElementById('usernameDisplay').textContent = currentUser.username;
+            } else {
+                // 未登录，显示登录按钮
+                loginBtn.style.display = 'inline-block';
+                userMenu.style.display = 'none';
+            }
+        }
+        
+        // 用户菜单交互
+        document.addEventListener('click', function(e) {
+            const userMenuBtn = document.getElementById('userMenuBtn');
+            const userDropdown = document.getElementById('userDropdown');
+            
+            if (userMenuBtn && e.target.closest('#userMenuBtn')) {
+                // 切换下拉菜单显示/隐藏
+                userDropdown.style.display = userDropdown.style.display === 'none' ? 'block' : 'none';
+                e.stopPropagation();
+            } else {
+                // 点击其他地方关闭下拉菜单
+                if (userDropdown) {
+                    userDropdown.style.display = 'none';
+                }
+            }
+        });
+        
+        // 登出功能
+        function logout() {
+            if (confirm('确定要退出登录吗？')) {
+                localStorage.removeItem('currentUser');
+                showToast('已退出登录');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 1000);
+            }
+        }
+        
+        // 获取当前用户ID
+        function getCurrentUserId() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            return currentUser ? currentUser.id : null;
+        }
+        
+        // 获取用户专属的localStorage键名
+        function getUserStorageKey(key) {
+            const userId = getCurrentUserId();
+            return userId ? `${key}_user${userId}` : key;
+        }
+        
+        // ==================== 侧边栏折叠功能 ====================
+        
+        // 切换侧边栏折叠状态
+        function toggleSidebarCollapse() {
+            const sidebarCol = document.getElementById('sidebarCol');
+            const mainContentCol = document.getElementById('mainContentCol');
+            const expandBtn = document.getElementById('expandSidebarBtn');
+            const favoriteText = document.getElementById('favoriteHeaderText');
+            const tableContainer = document.querySelector('.excel-table-container');
+            
+            if (sidebarCol.classList.contains('collapsed')) {
+                // 展开侧边栏
+                sidebarCol.classList.remove('collapsed');
+                mainContentCol.classList.remove('expanded'); // 移除全屏扩展
+                
+                // 恢复表格容器宽度
+                if (tableContainer) {
+                    tableContainer.style.width = '';
+                    tableContainer.style.maxWidth = '';
+                }
+                
+                // 恢复列宽度
+                adjustSpecificColumnWidths(false);
+                
+                // 隐藏表格中的展开按钮，显示"收藏"文字
+                if (expandBtn) expandBtn.style.display = 'none';
+                if (favoriteText) favoriteText.style.display = 'inline';
+                
+                console.log('✅ 侧边栏已展开');
+                } else {
+                // 折叠侧边栏
+                sidebarCol.classList.add('collapsed');
+                mainContentCol.classList.add('expanded'); // 添加全屏扩展
+                
+                // 移除表格容器的固定宽度限制，让它自适应
+                if (tableContainer) {
+                    tableContainer.style.width = '';
+                    tableContainer.style.maxWidth = '';
+                    console.log('📏 表格容器宽度：自适应全屏');
+                }
+                
+                // 2. 调整特定列的宽度
+                adjustSpecificColumnWidths(true);
+                
+                // 显示表格中的展开按钮，隐藏"收藏"文字
+                if (expandBtn) expandBtn.style.display = 'inline-flex';
+                if (favoriteText) favoriteText.style.display = 'none';
+                
+                console.log('✅ 侧边栏已隐藏，表格已全屏');
+            }
+        }
+        
+        // 调整特定列的宽度
+        function adjustSpecificColumnWidths(increase) {
+            const table = document.getElementById('excelTable');
+            if (!table) return;
+            
+            // 定义需要调整的列：列索引 -> 增加的宽度(px)
+            const adjustments = {
+                2: 60,  // 公司列 +60px
+                7: 70,  // 职位列 +70px
+                8: 70   // 地点列 +70px
+            };
+            
+            Object.entries(adjustments).forEach(([colIndex, widthIncrease]) => {
+                const index = parseInt(colIndex);
+                
+                // 调整表头
+                const th = table.querySelector(`th[data-col="${index}"]`);
+                if (th) {
+                    if (increase) {
+                        // 保存原始宽度
+                        if (!th.dataset.origWidth) {
+                            th.dataset.origWidth = window.getComputedStyle(th).width;
+                        }
+                        const origWidth = parseFloat(th.dataset.origWidth);
+                        th.style.width = (origWidth + widthIncrease) + 'px';
+                        console.log(`  列${index}(表头)：${origWidth.toFixed(0)}px -> ${(origWidth + widthIncrease).toFixed(0)}px (+${widthIncrease}px)`);
+            } else {
+                        // 恢复原始宽度
+                        if (th.dataset.origWidth) {
+                            th.style.width = th.dataset.origWidth;
+                        }
+                    }
+                }
+                
+                // 调整表体单元格
+                const tds = table.querySelectorAll(`tbody tr td:nth-child(${index + 1})`);
+                tds.forEach((td, idx) => {
+                    if (increase) {
+                        if (!td.dataset.origWidth) {
+                            td.dataset.origWidth = window.getComputedStyle(td).width;
+                        }
+                        const origWidth = parseFloat(td.dataset.origWidth);
+                        td.style.width = (origWidth + widthIncrease) + 'px';
+                    } else {
+                        if (td.dataset.origWidth) {
+                            td.style.width = td.dataset.origWidth;
+                        }
+                    }
+                });
+            });
+        }
+        
+        // 全局表格搜索功能 - 从完整数据中搜索
+        function initSidebarSearch() {
+            const searchInput = document.getElementById('sidebarSearchInput');
+            if (!searchInput) return;
+            
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.trim();
+                performGlobalSearch(searchTerm);
+            });
+        }
+        
+        // 执行全局搜索（从所有数据中筛选）
+        function performGlobalSearch(searchTerm) {
+            currentSearchTerm = searchTerm;
+            
+            // 如果搜索词为空，清除搜索过滤
+            if (!searchTerm) {
+                searchFilteredData = [];
+                currentPage = 1; // 重置到第一页
+                renderTable();
+                console.log('🔍 已清除搜索');
+                    return;
+            }
+            
+            const searchLower = searchTerm.toLowerCase();
+            
+            // 获取基础数据源（侧边栏筛选后的数据或全部数据）
+            const baseData = filteredData.length > 0 || Object.values(filters).some(arr => arr.length > 0) 
+                ? filteredData 
+                : tableData;
+            
+            // 从基础数据中筛选出匹配的记录
+            searchFilteredData = baseData.filter(row => {
+                // 检查所有字段是否包含搜索词
+                const searchableText = [
+                    row.company || '',
+                    row.position || '',
+                    row.location || '',
+                    row.industry || '',
+                    row.nature || '',
+                    row.object || '',
+                    row.ddl || '',
+                    row.updateDate || ''
+                ].join(' ').toLowerCase();
+                
+                return searchableText.includes(searchLower);
+            });
+            
+            console.log(`🔍 搜索"${searchTerm}"：从 ${baseData.length} 条记录中找到 ${searchFilteredData.length} 条匹配`);
+            
+            // 重置到第一页并重新渲染
+            currentPage = 1;
+            renderTable();
+        }
+        
+        // 在渲染后对当前页面的数据进行高亮
+        function highlightCurrentPageResults(searchTerm) {
+            if (!searchTerm) return;
+            
+            const tbody = document.querySelector('#excelTable tbody');
+            if (!tbody) return;
+            
+            const rows = tbody.querySelectorAll('tr');
+            
+            rows.forEach(row => {
+                const cells = row.querySelectorAll('td');
+                cells.forEach(cell => {
+                    // 先移除已有的高亮
+                    removeHighlight(cell);
+                    
+                    // 高亮匹配的文本
+                    const cellText = cell.textContent;
+                    if (cellText.toLowerCase().includes(searchTerm.toLowerCase())) {
+                        highlightText(cell, searchTerm);
+                    }
+                });
+            });
+        }
+        
+        // 移除单元格中的高亮
+        function removeHighlight(element) {
+            const highlights = element.querySelectorAll('.search-highlight');
+            highlights.forEach(highlight => {
+                const parent = highlight.parentNode;
+                parent.replaceChild(document.createTextNode(highlight.textContent), highlight);
+                parent.normalize(); // 合并相邻的文本节点
+            });
+        }
+        
+        // 高亮文本节点中的匹配内容
+        function highlightText(element, searchTerm) {
+            const regex = new RegExp(`(${escapeRegExp(searchTerm)})`, 'gi');
+            
+            function highlightNode(node) {
+                if (node.nodeType === 3) { // 文本节点
+                    const text = node.textContent;
+                    const matches = [...text.matchAll(regex)];
+                    
+                    if (matches.length > 0) {
+                        const fragment = document.createDocumentFragment();
+                        let lastIndex = 0;
+                        
+                        matches.forEach(match => {
+                            // 添加匹配前的文本
+                            if (match.index > lastIndex) {
+                                fragment.appendChild(document.createTextNode(text.substring(lastIndex, match.index)));
+                            }
+                            
+                            // 添加高亮的匹配文本
+                            const highlight = document.createElement('span');
+                            highlight.className = 'search-highlight';
+                            highlight.textContent = match[0];
+                            fragment.appendChild(highlight);
+                            
+                            lastIndex = match.index + match[0].length;
+                        });
+                        
+                        // 添加剩余文本
+                        if (lastIndex < text.length) {
+                            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+                        }
+                        
+                        node.parentNode.replaceChild(fragment, node);
+                    }
+                } else if (node.nodeType === 1 && node.className !== 'search-highlight') { // 元素节点
+                    // 递归处理子节点
+                    const children = Array.from(node.childNodes);
+                    children.forEach(child => highlightNode(child));
+                }
+            }
+            
+            highlightNode(element);
+        }
+        
+        // 转义正则表达式特殊字符
+        function escapeRegExp(string) {
+            return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+        
+        // 快捷键支持 (⌘+S / Ctrl+S)
+        document.addEventListener('keydown', function(e) {
+            // 检测 Cmd+S (Mac) 或 Ctrl+S (Windows)
+            if ((e.metaKey || e.ctrlKey) && e.key === 's') {
+                e.preventDefault(); // 阻止浏览器默认保存行为
+                toggleSidebarCollapse();
+            }
+        });
+        
+        // 页面加载完成后初始化表格
+        document.addEventListener('DOMContentLoaded', function() {
+            // 初始化主题
+            initTheme();
+            
+            // 检查登录状态
+            checkLoginStatus();
+            
+            // 初始化侧边栏搜索
+            initSidebarSearch();
+            
+            // 从后端获取数据
+            fetchDataFromBackend().then(() => {
+                // 初始化筛选器（已移除旧筛选）
+                initFilterListeners();
+                
+                // 默认应用"校招网申汇总"筛选
+                applyPresetFilter('all');
+                
+                // 标记已收藏的职位
+                markFavoriteJobs();
+                
+                // 加载用户的自定义表单设置
+                loadCustomFilterSettings();
+            });
+        });
+        
+
+        // Excel风格的列宽调整功能
+        let isResizing = false;
+        let currentColIndex = null;
+        let startX = 0;
+        let startWidth = 0;
+        const columnWidths = {}; // 存储每列的宽度
+        const defaultColWidth = 150; // 默认列宽
+
+        // 初始化列宽
+        function initColumnWidths() {
+            const table = document.getElementById('excelTable');
+            const headers = table.querySelectorAll('thead th');
+            
+            // 定义每列的宽度（单位：px）- 固定列
+            const columnWidthMap = {
+                0: 50,   // 收藏
+                1: 100,  // 更新日期
+                2: 100,  // 公司
+                3: 100,  // 公告链接
+                4: 100,  // 投递链接
+                5: 100,  // 行业
+                6: 100,  // 性质
+                7: 'flex',  // 职位 - 弹性拉伸
+                8: 'flex',  // 地点 - 弹性拉伸
+                9: 100,  // 面向对象
+                10: 100  // 截止时间
+            };
+            
+            // 先设置固定列的宽度
+            headers.forEach((th) => {
+                const colIndex = parseInt(th.dataset.col);
+                const width = columnWidthMap[colIndex] || 100;
+                
+                if (width !== 'flex') {
+                    // 固定宽度列
+                    columnWidths[colIndex] = width;
+                    th.style.width = width + 'px';
+                    th.style.minWidth = width + 'px';
+                    th.style.maxWidth = width + 'px';
+                } else {
+                    // 弹性列暂时标记
+                    columnWidths[colIndex] = 'flex';
+                }
+            });
+            
+            // 计算并设置弹性列的宽度
+            calculateFlexColumnWidths();
+            applyColumnWidths();
+        }
+        
+        // 计算弹性列（职位、地点）的宽度
+        function calculateFlexColumnWidths() {
+            const tableWrapper = document.querySelector('.table-wrapper');
+            if (!tableWrapper) return;
+            
+            // 获取表格容器的可用宽度
+            const containerWidth = tableWrapper.clientWidth;
+            
+            // 计算固定列的总宽度
+            let fixedWidth = 0;
+            let flexCount = 0;
+            
+            for (let i = 0; i <= 10; i++) {
+                if (columnWidths[i] === 'flex') {
+                    flexCount++;
+                } else if (columnWidths[i] && typeof columnWidths[i] === 'number') {
+                    fixedWidth += columnWidths[i];
+                }
+            }
+            
+            // 计算每个弹性列的宽度（平分剩余空间）
+            // 减去固定列宽度和一些预留空间（边框、滚动条等）
+            const remainingWidth = containerWidth - fixedWidth - 10;
+            const flexWidth = Math.max(130, Math.floor(remainingWidth / flexCount)); // 最小130px
+            
+            // 设置弹性列的宽度
+            columnWidths[7] = flexWidth; // 职位
+            columnWidths[8] = flexWidth; // 地点
+            
+            console.log(`📏 容器: ${containerWidth}px | 固定列: ${fixedWidth}px | 弹性列: ${flexWidth}px × ${flexCount}`);
+        }
+
+        // 表格宽度已改为100%自适应，不再需要计算总宽度
+
+        // 应用列宽到所有单元格
+        function applyColumnWidths() {
+            const table = document.getElementById('excelTable');
+            const headers = table.querySelectorAll('thead th');
+            const rows = table.querySelectorAll('tbody tr');
+            
+            headers.forEach(th => {
+                const colIndex = parseInt(th.dataset.col);
+                const width = columnWidths[colIndex];
+                
+                if (width && width !== 'flex') {
+                    // 所有列（包括计算后的弹性列）都设置具体宽度
+                    th.style.width = width + 'px';
+                    th.style.minWidth = width + 'px';
+                    th.style.maxWidth = width + 'px';
+                }
+            });
+            
+            rows.forEach(row => {
+                const cells = row.querySelectorAll('td');
+                cells.forEach(td => {
+                    const colIndex = parseInt(td.dataset.col);
+                    const width = columnWidths[colIndex];
+                    
+                    if (width && width !== 'flex') {
+                        td.style.width = width + 'px';
+                        td.style.minWidth = width + 'px';
+                        td.style.maxWidth = width + 'px';
+                    }
+                });
+            });
+        }
+
+        // 鼠标按下事件
+        document.addEventListener('mousedown', function(e) {
+            const th = e.target.closest('.resizable-col');
+            if (!th) return;
+            
+            const colIndex = parseInt(th.dataset.col);
+            const rect = th.getBoundingClientRect();
+            const offsetX = e.clientX - rect.left;
+            
+            // 只在右边缘5px范围内触发
+            if (offsetX > rect.width - 5) {
+                isResizing = true;
+                currentColIndex = colIndex;
+                startX = e.clientX;
+                startWidth = columnWidths[currentColIndex];
+                
+                document.body.classList.add('resizing');
+                e.preventDefault();
+            }
+        });
+
+        // 鼠标移动事件 - 调整列宽
+        document.addEventListener('mousemove', function(e) {
+            if (!isResizing || currentColIndex === null) return;
+            
+            const delta = e.clientX - startX;
+            const newWidth = Math.max(50, startWidth + delta); // 最小宽度50px
+            
+            // 更新当前列的宽度
+            columnWidths[currentColIndex] = newWidth;
+            
+            // 应用新宽度
+            applyColumnWidths();
+            
+            e.preventDefault();
+        });
+
+        // 鼠标松开事件
+        document.addEventListener('mouseup', function(e) {
+            if (isResizing) {
+                isResizing = false;
+                currentColIndex = null;
+                document.body.classList.remove('resizing');
+            }
+        });
+
+        // 鼠标移动时改变光标样式
+        document.addEventListener('mousemove', function(e) {
+            if (isResizing) return;
+            
+            const th = e.target.closest('.resizable-col');
+            if (th) {
+                const rect = th.getBoundingClientRect();
+                const offsetX = e.clientX - rect.left;
+                
+                if (offsetX > rect.width - 5) {
+                    th.style.cursor = 'col-resize';
+                } else {
+                    th.style.cursor = 'default';
+                }
+            }
+        });
+
+        // ==================== 单元格悬浮提示功能 ====================
+        
+        let tooltipTimer = null;
+        let currentTooltip = null;
+        let tooltipInitialized = false;
+        
+        // 创建tooltip元素
+        function createTooltip() {
+            const tooltip = document.createElement('div');
+            tooltip.className = 'cell-tooltip';
+            document.body.appendChild(tooltip);
+            return tooltip;
+        }
+        
+        // 显示tooltip
+        function showTooltip(cell, content, mouseX, mouseY) {
+            if (!currentTooltip) {
+                currentTooltip = createTooltip();
+            }
+            
+            currentTooltip.textContent = content;
+            
+            // 计算tooltip位置
+            const tooltipWidth = 400; // max-width
+            const tooltipHeight = currentTooltip.offsetHeight || 100;
+            const padding = 10;
+            
+            let left = mouseX + padding;
+            let top = mouseY + padding;
+            
+            // 防止超出右边界
+            if (left + tooltipWidth > window.innerWidth) {
+                left = mouseX - tooltipWidth - padding;
+            }
+            
+            // 防止超出底部
+            if (top + tooltipHeight > window.innerHeight) {
+                top = mouseY - tooltipHeight - padding;
+            }
+            
+            // 防止超出左边界
+            if (left < 0) {
+                left = padding;
+            }
+            
+            // 防止超出顶部
+            if (top < 0) {
+                top = padding;
+            }
+            
+            currentTooltip.style.left = left + 'px';
+            currentTooltip.style.top = top + 'px';
+            
+            // 显示tooltip
+            setTimeout(() => {
+                if (currentTooltip) {
+                    currentTooltip.classList.add('show');
+                }
+            }, 50);
+        }
+        
+        // 隐藏tooltip
+        function hideTooltip() {
+            if (currentTooltip) {
+                currentTooltip.classList.remove('show');
+                setTimeout(() => {
+                    if (currentTooltip && !currentTooltip.classList.contains('show')) {
+                        currentTooltip.remove();
+                        currentTooltip = null;
+                    }
+                }, 200);
+            }
+        }
+        
+        // 处理单元格悬停
+        function handleCellHover(e) {
+            const cell = e.target.closest('.hoverable-cell');
+            if (!cell) return;
+            
+            const content = cell.textContent.trim();
+            
+            // 如果内容为空或为"暂无"，不显示tooltip
+            if (!content || content === '暂无') return;
+            
+            // 检查内容是否被截断（内容宽度大于单元格宽度）
+            const isOverflowing = cell.scrollWidth > cell.clientWidth;
+            if (!isOverflowing) return;
+            
+            // 清除之前的定时器
+            if (tooltipTimer) {
+                clearTimeout(tooltipTimer);
+            }
+            
+            // 立刻显示（极短延迟，避免快速掠过时误触发）
+            tooltipTimer = setTimeout(() => {
+                showTooltip(cell, content, e.clientX, e.clientY);
+            }, 10);
+        }
+        
+        // 处理单元格离开
+        function handleCellLeave(e) {
+            const cell = e.target.closest('.hoverable-cell');
+            if (!cell) return;
+            
+            // 清除定时器
+            if (tooltipTimer) {
+                clearTimeout(tooltipTimer);
+                tooltipTimer = null;
+            }
+            
+            // 隐藏tooltip
+            hideTooltip();
+        }
+        
+        // 初始化悬停事件监听（只初始化一次）
+        function initTooltipListeners() {
+            if (tooltipInitialized) return;
+            
+            const tableBody = document.getElementById('tableBody');
+            if (!tableBody) return;
+            
+            // 使用事件委托
+            tableBody.addEventListener('mouseenter', handleCellHover, true);
+            tableBody.addEventListener('mouseleave', handleCellLeave, true);
+            
+            tooltipInitialized = true;
+        }
+        
+        // 重写渲染函数，只在首次渲染时应用列宽
+        const originalRenderTable = renderTable;
+        let isFirstRender = true;
+        renderTable = function() {
+            originalRenderTable();
+            
+            // 只在首次渲染时计算并应用列宽，之后保持用户调整的宽度
+            if (isFirstRender) {
+                calculateFlexColumnWidths();
+                applyColumnWidths();
+                isFirstRender = false;
+            } else {
+                // 非首次渲染时，只应用已保存的列宽（不重新计算）
+                applyColumnWidths();
+            }
+            
+            // 第一次渲染后初始化tooltip监听
+            if (!tooltipInitialized) {
+                setTimeout(() => {
+                    initTooltipListeners();
+                }, 100);
+            }
+        };
+
+        // 页面加载完成后初始化
+        window.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                initColumnWidths();
+            }, 100);
+        });
+        
+        // 窗口大小改变时重新计算弹性列宽度（只在宽度有明显变化时）
+        let resizeTimer;
+        let lastWindowWidth = window.innerWidth;
+        window.addEventListener('resize', function() {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                const currentWidth = window.innerWidth;
+                const widthDiff = Math.abs(currentWidth - lastWindowWidth);
+                
+                // 只有当宽度变化超过50px时才重新计算（避免小幅度变化导致的抖动）
+                if (widthDiff > 50) {
+                    calculateFlexColumnWidths();
+                    applyColumnWidths();
+                    lastWindowWidth = currentWidth;
+                    console.log(`📐 窗口宽度变化 ${widthDiff}px，重新计算列宽`);
+                }
+            }, 200);
+        });
+
+        // ==================== Excel风格列筛选功能 ====================
+        
+        // 列筛选状态
+        let columnFilters = {};  // { colIndex: [selectedValues] }
+        let currentFilterDropdown = null;
+        
+        // 列名映射
+        const columnNames = {
+            1: '更新日期',
+            2: '公司',
+            5: '行业',
+            6: '性质',
+            7: '职位',
+            8: '地点',
+            9: '面向对象',
+            10: '截止时间'
+        };
+        
+        // 切换列筛选下拉框
+        function toggleColumnFilter(event, colIndex) {
+            event.stopPropagation();
+            
+            // 如果已经有打开的筛选框且是同一列，则关闭
+            if (currentFilterDropdown && currentFilterDropdown.dataset.col == colIndex) {
+                closeColumnFilter();
+                return;
+            }
+            
+            // 关闭之前打开的筛选框
+            closeColumnFilter();
+            
+            // 创建并显示新的筛选框
+            showColumnFilter(event.target, colIndex);
+        }
+        
+        // 显示列筛选下拉框
+        function showColumnFilter(icon, colIndex) {
+            // 创建下拉框
+            const dropdown = document.createElement('div');
+            dropdown.className = 'column-filter-dropdown';
+            dropdown.dataset.col = colIndex;
+            dropdown.style.display = 'block';
+            
+            // 构建内容
+            const columnName = columnNames[colIndex] || '列';
+            
+            let html = '';
+            
+            // 特殊处理：第10列（截止时间）使用天数选择
+            if (colIndex === 10) {
+                const currentDays = columnFilters[colIndex] || '';
+                
+                html = `
+                    <div class="filter-header">
+                        <span>${columnName}</span>
+                        <span class="filter-close" onclick="closeColumnFilter()">✕</span>
+                    </div>
+                    <div class="filter-options" id="filterOptions${colIndex}" style="max-height: 200px;">
+                        <div class="filter-option">
+                            <input type="radio" name="ddlDays" id="ddl_all" value="" ${currentDays === '' ? 'checked' : ''}>
+                            <label for="ddl_all">全部</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="radio" name="ddlDays" id="ddl_1" value="1" ${currentDays === '1' ? 'checked' : ''}>
+                            <label for="ddl_1">明日截止</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="radio" name="ddlDays" id="ddl_7" value="7" ${currentDays === '7' ? 'checked' : ''}>
+                            <label for="ddl_7">一周内截止</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="radio" name="ddlDays" id="ddl_15" value="15" ${currentDays === '15' ? 'checked' : ''}>
+                            <label for="ddl_15">15天内截止</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="radio" name="ddlDays" id="ddl_30" value="30" ${currentDays === '30' ? 'checked' : ''}>
+                            <label for="ddl_30">30天内截止</label>
+                        </div>
+                    </div>
+                    <div class="filter-actions">
+                        <button class="clear-btn" onclick="clearColumnFilter(${colIndex})">清除</button>
+                        <button class="apply-btn" onclick="applyColumnFilter(${colIndex})">确定</button>
+                    </div>
+                `;
+            } else {
+                // 其他列：原来的值列表逻辑
+                const uniqueValues = getColumnUniqueValues(colIndex);
+                const currentFilters = columnFilters[colIndex] || [];
+                const hasCurrentFilter = currentFilters.length > 0;
+                
+                html = `
+                    <div class="filter-header">
+                        <span>${columnName}</span>
+                        <span class="filter-close" onclick="closeColumnFilter()">✕</span>
+                    </div>
+                    <div class="filter-search">
+                        <input type="text" placeholder="搜索..." onkeyup="filterColumnOptions(this, ${colIndex})">
+                    </div>
+                    <div class="filter-options" id="filterOptions${colIndex}">
+                        <div class="filter-option" onclick="toggleAllColumnFilters(${colIndex})">
+                            <input type="checkbox" id="selectAll${colIndex}" checked>
+                            <label for="selectAll${colIndex}">(全选)</label>
+                        </div>
+                `;
+                
+                uniqueValues.forEach(value => {
+                    const isChecked = hasCurrentFilter ? currentFilters.includes(value) : true;
+                    const uniqueId = `filter_${colIndex}_${value.replace(/\s/g, '_').replace(/[^\w-]/g, '')}`;
+                    html += `
+                        <div class="filter-option" data-value="${value}">
+                            <input type="checkbox" id="${uniqueId}" value="${value}" ${isChecked ? 'checked' : ''} onchange="updateSelectAllState(${colIndex})">
+                            <label for="${uniqueId}">${value}</label>
+                        </div>
+                    `;
+                });
+                
+                html += `
+                    </div>
+                    <div class="filter-actions">
+                        <button class="clear-btn" onclick="clearColumnFilter(${colIndex})">清除</button>
+                        <button class="apply-btn" onclick="applyColumnFilter(${colIndex})">确定</button>
+                    </div>
+                `;
+            }
+            
+            dropdown.innerHTML = html;
+            
+            // 找到对应的th单元格
+            const th = icon.closest('th');
+            if (th) {
+                // 将下拉框添加到body中（因为使用fixed定位）
+                document.body.appendChild(dropdown);
+                currentFilterDropdown = dropdown;
+                
+                // 计算th元素的位置
+                const thRect = th.getBoundingClientRect();
+                
+                // 设置下拉框位置（在th下方）
+                dropdown.style.top = (thRect.bottom + 2) + 'px';
+                
+                // 对于后面的列（8, 9, 10），将下拉框右对齐
+                if (colIndex >= 8) {
+                    dropdown.style.right = (window.innerWidth - thRect.right) + 'px';
+                    dropdown.style.left = 'auto';
+                } else {
+                    dropdown.style.left = thRect.left + 'px';
+                    dropdown.style.right = 'auto';
+                }
+            }
+            
+            // 更新全选状态
+            updateSelectAllState(colIndex);
+            
+            // 更新筛选图标状态
+            updateFilterIcon(colIndex);
+        }
+        
+        // 获取列的所有唯一值（Excel逻辑：如果该列已筛选，只返回筛选中的值）
+        function getColumnUniqueValues(colIndex) {
+            const values = new Set();
+            
+            // 如果该列已有筛选，直接返回筛选中的值
+            if (columnFilters[colIndex] && columnFilters[colIndex].length > 0) {
+                console.log(`列 ${colIndex} 已有筛选，返回筛选中的 ${columnFilters[colIndex].length} 个值`);
+                return columnFilters[colIndex].slice().sort();
+            }
+            
+            // 否则，从当前显示的数据中获取唯一值
+            // 使用与renderTable相同的逻辑判断基础数据源
+            let baseData = filteredData.length > 0 || Object.values(filters).some(arr => arr.length > 0) 
+                ? filteredData 
+                : tableData;
+            
+            // 应用除当前列外的其他列筛选
+            const tempColumnFilters = {...columnFilters};
+            delete tempColumnFilters[colIndex];
+            
+            if (Object.keys(tempColumnFilters).length > 0) {
+                const colMap = {
+                    1: 'updateDate',
+                    2: 'company',
+                    5: 'industry',
+                    6: 'nature',
+                    7: 'position',
+                    8: 'location',
+                    9: 'object',
+                    10: 'ddl'
+                };
+                
+                baseData = baseData.filter(row => {
+                    for (const filterColIndex in tempColumnFilters) {
+                        const fieldName = colMap[filterColIndex];
+                        const allowedValues = tempColumnFilters[filterColIndex];
+                        let rowValue = row[fieldName];
+                        
+                        if (rowValue !== null && rowValue !== undefined) {
+                            rowValue = String(rowValue).trim();
+                        }
+                        
+                        if (!allowedValues.includes(rowValue)) {
+                            return false;
+                        }
+                    }
+                    return true;
+                });
+            }
+            
+            const colMap = {
+                1: 'updateDate',
+                2: 'company',
+                5: 'industry',
+                6: 'nature',
+                7: 'position',
+                8: 'location',
+                9: 'object',
+                10: 'ddl'
+            };
+            
+            const fieldName = colMap[colIndex];
+            
+            baseData.forEach(row => {
+                const value = row[fieldName];
+                if (value && value !== '暂无') {
+                    values.add(String(value).trim());
+                }
+            });
+            
+            console.log(`列 ${colIndex} (${columnNames[colIndex]}): 从 ${baseData.length} 条数据中找到 ${values.size} 个唯一值`);
+            
+            return Array.from(values).sort();
+        }
+        
+        // 过滤筛选选项（搜索功能）
+        function filterColumnOptions(input, colIndex) {
+            const searchText = input.value.toLowerCase();
+            const optionsContainer = document.getElementById('filterOptions' + colIndex);
+            const options = optionsContainer.querySelectorAll('.filter-option');
+            
+            options.forEach((option, index) => {
+                if (index === 0) return; // 跳过"全选"选项
+                
+                const label = option.querySelector('label').textContent.toLowerCase();
+                const checkbox = option.querySelector('input[type="checkbox"]');
+                
+                if (label.includes(searchText)) {
+                    option.style.display = 'flex';
+                } else {
+                    option.style.display = 'none';
+                    // 关键：隐藏的选项自动取消勾选
+                    if (checkbox) {
+                        checkbox.checked = false;
+                    }
+                }
+            });
+            
+            // 更新全选状态
+            updateSelectAllState(colIndex);
+        }
+        
+        // 切换全选状态（只对可见的选项生效）
+        function toggleAllColumnFilters(colIndex) {
+            const selectAllCheckbox = document.getElementById('selectAll' + colIndex);
+            const optionsContainer = document.getElementById('filterOptions' + colIndex);
+            const allOptions = optionsContainer.querySelectorAll('.filter-option:not(:first-child)'); // 排除全选项本身
+            
+            allOptions.forEach(option => {
+                // 只操作可见的选项
+                if (option.style.display !== 'none') {
+                    const checkbox = option.querySelector('input[type="checkbox"]');
+                    if (checkbox) {
+                        checkbox.checked = selectAllCheckbox.checked;
+                    }
+                }
+            });
+        }
+        
+        // 更新全选状态（只基于可见的选项）
+        function updateSelectAllState(colIndex) {
+            const optionsContainer = document.getElementById('filterOptions' + colIndex);
+            const allOptions = optionsContainer.querySelectorAll('.filter-option:not(:first-child)');
+            const selectAllCheckbox = document.getElementById('selectAll' + colIndex);
+            
+            // 收集所有可见选项的复选框
+            const visibleCheckboxes = [];
+            allOptions.forEach(option => {
+                if (option.style.display !== 'none') {
+                    const checkbox = option.querySelector('input[type="checkbox"]');
+                    if (checkbox) {
+                        visibleCheckboxes.push(checkbox);
+                    }
+                }
+            });
+            
+            // 只有当所有可见的选项都被选中时，全选才被选中
+            const allChecked = visibleCheckboxes.length > 0 && visibleCheckboxes.every(cb => cb.checked);
+            selectAllCheckbox.checked = allChecked;
+        }
+        
+        // 应用列筛选
+        function applyColumnFilter(colIndex) {
+            const optionsContainer = document.getElementById('filterOptions' + colIndex);
+            
+            // 特殊处理：第10列（截止时间）使用单选按钮
+            if (colIndex === 10) {
+                const selectedRadio = optionsContainer.querySelector('input[name="ddlDays"]:checked');
+                const selectedDays = selectedRadio ? selectedRadio.value : '';
+                
+                // 如果选择"全部"或没有选择，则清除该列的筛选
+                if (selectedDays === '') {
+                    delete columnFilters[colIndex];
+                } else {
+                    // 存储天数字符串
+                    columnFilters[colIndex] = selectedDays;
+                }
+            } else {
+                // 其他列：原来的多选逻辑
+                const checkboxes = optionsContainer.querySelectorAll('input[type="checkbox"]:not(#selectAll' + colIndex + ')');
+                
+                const selectedValues = [];
+                checkboxes.forEach(checkbox => {
+                    if (checkbox.checked) {
+                        selectedValues.push(checkbox.value);
+                    }
+                });
+                
+                // 如果全选或没有选择，则清除该列的筛选
+                if (selectedValues.length === 0 || selectedValues.length === checkboxes.length) {
+                    delete columnFilters[colIndex];
+                } else {
+                    columnFilters[colIndex] = selectedValues;
+                }
+            }
+            
+            // 关闭下拉框
+            closeColumnFilter();
+            
+            // 应用所有筛选
+            applyAllColumnFilters();
+            
+            // 更新筛选图标状态
+            updateFilterIcon(colIndex);
+        }
+        
+        // 清除列筛选
+        function clearColumnFilter(colIndex) {
+            delete columnFilters[colIndex];
+            closeColumnFilter();
+            applyAllColumnFilters();
+            updateFilterIcon(colIndex);
+        }
+        
+        // 将列筛选应用到数据
+        function applyColumnFiltersToData(data) {
+            // 如果没有列筛选，直接返回原数据
+            if (Object.keys(columnFilters).length === 0) {
+                return data;
+            }
+            
+            const colMap = {
+                1: 'updateDate',
+                2: 'company',
+                5: 'industry',
+                6: 'nature',
+                7: 'position',
+                8: 'location',
+                9: 'object',
+                10: 'ddl'
+            };
+            
+            // 应用列筛选
+            return data.filter(row => {
+                for (const colIndex in columnFilters) {
+                    const fieldName = colMap[colIndex];
+                    const filterValue = columnFilters[colIndex];
+                    
+                    // 特殊处理：第10列（截止时间）使用天数范围筛选
+                    if (colIndex == 10) {
+                        const days = parseInt(filterValue);
+                        
+                        if (days && days > 0) {
+                            // 获取今天的日期
+                            const today = new Date();
+                            today.setHours(0, 0, 0, 0);
+                            
+                            // 计算截止日期：今天 + N天
+                            const endDate = new Date(today);
+                            endDate.setDate(endDate.getDate() + days);
+                            endDate.setHours(23, 59, 59, 999);
+                            
+                            // 解析行数据中的截止日期
+                            const ddlValue = row.ddl || row._ddl || '';
+                            const rowDeadline = parseDate(ddlValue);
+                            
+                            if (!rowDeadline) {
+                                // 如果行数据的日期无法解析，则排除
+                                return false;
+                            }
+                            
+                            // 筛选：今天 <= 截止时间 <= 今天+N天
+                            if (rowDeadline < today || rowDeadline > endDate) {
+                                return false;
+                            }
+                        }
+                    } else {
+                        // 其他列：值匹配
+                        const allowedValues = filterValue;
+                        let rowValue = row[fieldName];
+                        
+                        // 确保值格式一致
+                        if (rowValue !== null && rowValue !== undefined) {
+                            rowValue = String(rowValue).trim();
+                        }
+                        
+                        if (!allowedValues.includes(rowValue)) {
+                            return false;
+                        }
+                    }
+                }
+                return true;
+            });
+        }
+        
+        // 应用所有列筛选
+        function applyAllColumnFilters() {
+            // 重置到第一页并重新渲染
+            currentPage = 1;
+            renderTable();
+        }
+        
+        // 更新筛选图标状态
+        function updateFilterIcon(colIndex) {
+            const th = document.querySelector(`th[data-col="${colIndex}"]`);
+            const icon = th ? th.querySelector('.filter-icon') : null;
+            
+            if (icon) {
+                if (columnFilters[colIndex] && columnFilters[colIndex].length > 0) {
+                    icon.classList.add('active');
+                } else {
+                    icon.classList.remove('active');
+                }
+            }
+        }
+        
+        // 关闭筛选下拉框
+        function closeColumnFilter() {
+            if (currentFilterDropdown) {
+                currentFilterDropdown.remove();
+                currentFilterDropdown = null;
+            }
+        }
+        
+        // 点击页面其他地方关闭筛选框
+        document.addEventListener('click', function(e) {
+            if (currentFilterDropdown && !e.target.closest('.column-filter-dropdown') && !e.target.closest('.filter-icon')) {
+                closeColumnFilter();
+            }
+        });
+        
+        // 页面滚动或窗口大小改变时关闭筛选框
+        window.addEventListener('scroll', function() {
+            if (currentFilterDropdown) {
+                closeColumnFilter();
+            }
+        });
+        
+        window.addEventListener('resize', function() {
+            if (currentFilterDropdown) {
+                closeColumnFilter();
+            }
+        });
+        
+        // 点击外部关闭自定义表单面板（确保不会重复绑定）
+        if (window.__customFilterOutsideHandler) {
+            document.removeEventListener('click', window.__customFilterOutsideHandler);
+        }
+        window.__customFilterOutsideHandler = function(e) {
+            const panel = document.getElementById('customFilterPanel');
+            const toggle = document.getElementById('customFilterToggle');
+            if (!panel) return;
+            if (panel.classList.contains('show')) {
+                const clickedInsidePanel = panel.contains(e.target);
+                const clickedToggle = toggle && toggle.contains(e.target);
+                if (!clickedInsidePanel && !clickedToggle) {
+                    closeCustomFilter();
+                }
+            }
+        };
+        document.addEventListener('click', window.__customFilterOutsideHandler);
+
+    </script>
+
+</body>
+
+</html>
