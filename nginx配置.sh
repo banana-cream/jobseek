@@ -95,7 +95,7 @@ server {
     # ==================== API 反向代理（关键配置）====================
     # 将 /api 请求转发到后端服务器，隐藏后端地址
     location /api/ {
-        proxy_pass http://47.116.206.214:5002/api/;
+        proxy_pass http://124.220.50.96:5002/api/;
         
         # 代理头设置
         proxy_set_header Host $host;

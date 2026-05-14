@@ -16,7 +16,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 // 后端API地址（本地开发时代理到线上服务器）
-const API_TARGET = 'http://47.116.206.214:5002';
+const API_TARGET = 'http://124.220.50.96:5002';
 
 console.log('='.repeat(60));
 console.log('🚀 Jobseek.chat 本地开发服务器');

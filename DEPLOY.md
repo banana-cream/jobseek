@@ -70,7 +70,7 @@ sudo nano /etc/nginx/sites-available/jobseek
 
 3. **proxy_pass**: 确认后端地址正确
    ```nginx
-   proxy_pass http://47.116.206.214:5002/api/;
+   proxy_pass http://124.220.50.96:5002/api/;
    ```
 
 保存后，启用配置：
@@ -215,7 +215,7 @@ sudo grep "error" /var/log/nginx/jobseek_error.log
 sudo nginx -t
 
 # 检查后端服务
-curl http://47.116.206.214:5002/api/jobs
+curl http://124.220.50.96:5002/api/jobs
 
 # 查看 Nginx 错误日志
 sudo tail -20 /var/log/nginx/jobseek_error.log
@@ -253,7 +253,7 @@ sudo chmod -R 755 /var/www/jobseek.chat
 **解决**：
 ```bash
 # 检查后端服务
-curl http://47.116.206.214:5002/api/jobs
+curl http://124.220.50.96:5002/api/jobs
 
 # 检查防火墙
 sudo ufw status
